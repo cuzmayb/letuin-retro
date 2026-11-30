@@ -1,0 +1,46 @@
+:root {
+  --bg: #fbfaf7;
+  --fg: #1d1d1b;
+  --muted: #6b6a66;
+  --line: #e4e1da;
+  --accent: #2f5d8a;
+  --code: #f1efe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --fg: #e9e7e2;
+    --muted: #9c9a94;
+    --line: #2e2d2a;
+    --accent: #8db4dc;
+    --code: #22211f;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.75 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+main { max-width: 720px; margin: 0 auto; padding: 48px 16px 96px; }
+a { color: var(--accent); }
+header.site { margin-bottom: 40px; }
+header.site a { color: var(--fg); text-decoration: none; font-weight: 700; }
+header.site p { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+h1 { font-size: 28px; line-height: 1.35; margin: 0 0 8px; }
+h2 { font-size: 21px; margin: 44px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+.meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+ul.posts { list-style: none; padding: 0; }
+ul.posts li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+ul.posts a { font-weight: 600; text-decoration: none; }
+ul.posts span { display: block; color: var(--muted); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+code, pre { background: var(--code); border-radius: 4px; font-size: 15px; }
+code { padding: 1px 5px; }
+pre { padding: 12px 14px; overflow-x: auto; }
+.tags { margin-top: 48px; color: var(--muted); font-size: 15px; }
