@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>진공을 숫자로 보기 | semi-hyo</title>
+<title>진공은 무엇을 위해 빼나 | semi-hyo</title>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -18,17 +18,19 @@
 <article class="post"><div class="post-wide">
 <header class="post-hero">
   <div class="post-crumb"><a href="../">회고</a><span aria-hidden="true">/</span><span>1단위기간 2주차</span></div>
-  <h1 class="post-title">[반도체 취업준비] 공정설비 9기 2주차 회고: 진공을 숫자로 보기</h1>
+  <h1 class="post-title">[반도체 취업준비] 공정설비 9기 2주차 회고: 진공은 무엇을 위해 빼나</h1>
   <div class="post-author"><span class="post-avatar"><svg class="mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect class="die" style="--i:0" x="3" y="17" width="18" height="3.2" rx="0.8" fill="currentColor"/><rect class="die" style="--i:1" x="4" y="12.5" width="16" height="3.2" rx="0.8" fill="currentColor" opacity="0.82"/><rect class="die" style="--i:2" x="5" y="8" width="14" height="3.2" rx="0.8" fill="currentColor" opacity="0.64"/><rect class="die" style="--i:3" x="6" y="3.5" width="12" height="3.2" rx="0.8" fill="currentColor" opacity="0.46"/></svg></span><span class="post-author-text"><strong>semi-hyo</strong><span>렛유인 KDT 공정설비 9기 회고</span></span></div>
 </header>
 <div class="post-grid">
-<aside class="post-side"><time datetime="2026-11-29">2026년 11월 29일</time><span>5분 읽기</span><span>1단위기간 2주차 (11/23 ~ 11/29)</span><nav class="toc-side" aria-label="목차"><a href="#s1" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>1. 이번 주 진도</span></span></a><a href="#s2" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>2. 깊게 판 것: 진공</span></span></a><a href="#s3" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>3. 회고</span></span></a></nav></aside>
+<aside class="post-side"><time datetime="2026-11-29">2026년 11월 29일</time><span>15분 읽기</span><span>1단위기간 2주차 (11/23 ~ 11/29)</span><nav class="toc-side" aria-label="목차"><a href="#s1" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>Back to Basics</span></span></a><a href="#s2" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>압력은 분자 수다</span></span></a><a href="#s3" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>평균자유행로: 얼마나 날아가야 부딪히나</span></span></a><a href="#s4" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>흐름이 바뀌면 펌프가 바뀐다</span></span></a><a href="#s5" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>표면은 1초면 덮인다</span></span></a><a href="#s6" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>펌프다운 곡선 읽기</span></span></a><a href="#s7" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>공정 압력은 왜 mTorr인가</span></span></a><a href="#s8" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>데이터로 이어지는 지점</span></span></a><a href="#s9" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>회고</span></span></a></nav></aside>
 <div class="post-body">
-<p class="post-lede">2주차는 회로설계 기초와 소자물리를 마무리하고 공정과 설비로 넘어갔다. 이번 주에 깊게 판 건 진공이다. 식각, 증착, 노광 모두 진공 챔버 안에서 일어나고, 설비 엔지니어가 매일 보는 데이터 상당수가 압력이다.</p>
+<p class="post-lede">압력을 분자 수로 바꾸고, 평균자유행로와 표면 오염 시간을 직접 계산해서, 펌프를 왜 둘로 나눠 쓰는지, 고진공으로 뺀 챔버에 왜 다시 가스를 채우는지, 설비 데이터에서 진공 이상을 어떻게 읽는지까지 따라갔다.</p>
 <div class="prose">
-<h2 id="s1">1. 이번 주 진도</h2>
+<h2 id="s1">Back to Basics</h2>
+<p>2주차 진공 수업에서 "반도체 공정은 깨끗해야 해서 진공에서 한다"고 배웠다. 그런데 식각 장비 설명에서는 챔버를 10<sup>-6</sup> Torr까지 뺀 다음 가스를 넣어 수십 mTorr로 다시 올린다고 했다. 깨끗하게 하려고 뺐다면 왜 다시 채우나. 진공이 하는 일이 하나가 아니라는 짐작을 하고, 압력이라는 숫자가 실제로 무엇을 정하는지부터 따라가 봤다.</p>
+
 <table>
-  <tr><th>파트</th><th>다룬 내용</th></tr>
+  <tr><th>2주차 진도</th><th>다룬 내용</th></tr>
   <tr><td>회로설계 기초</td><td>CMOS 인버터, 동적·단락·누설 전력, 지연, 표준 셀, EDA 흐름, SRAM 6T, 링 오실레이터 같은 공정 평가 구조</td></tr>
   <tr><td>소자물리</td><td>PN 접합 바이어스와 항복, 쇼트키·오믹 접합, MOS 커패시터 동작 모드, Vth 조절</td></tr>
   <tr><td>공정 개요·설비</td><td>웨이퍼 제조, 클린룸, 팹 유틸리티, OHT·FOUP·EFEM, MFC, 스크러버, PM·BM·MTBF·MTTR</td></tr>
@@ -36,84 +38,336 @@
   <tr><td>공정</td><td>CMOS 공정 흐름(STI부터 패드까지), 포토와 EUV, 식각</td></tr>
 </table>
 
-<h2 id="s2">2. 깊게 판 것: 진공</h2>
-
-<h3>평균자유행로</h3>
-<p>진공에서 가장 먼저 잡아야 할 숫자는 평균자유행로(λ)다. 기체 분자가 다른 분자와 한 번 부딪힌 뒤 다음에 부딪히기까지 평균적으로 날아가는 거리다.</p>
-<pre>λ = kT / (√2 · π · d² · p)</pre>
-<p>d는 분자 지름, p는 압력이다. 질소(d ≈ 0.37 nm), 300 K로 넣으면 λ·p ≈ 6.8 × 10<sup>-3</sup> m·Pa가 나온다. 압력 단위를 Torr로 바꾸면 λ(cm) ≈ 5 × 10<sup>-3</sup> / p(Torr)로 외우기 쉬운 꼴이 된다.</p>
+<h2 id="s2">압력은 분자 수다</h2>
+<p>이상기체 식을 분자 수 밀도로 쓰면 압력이 곧 단위 부피당 분자 수다.</p>
+<pre>p = n k T   →   n = p / kT</pre>
 <table>
-  <tr><th>압력</th><th>λ (N₂, 300 K)</th><th>감</th></tr>
-  <tr><td>760 Torr (대기압)</td><td>약 67 nm</td><td>분자끼리 계속 부딪힌다</td></tr>
-  <tr><td>1 Torr</td><td>약 51 μm</td><td>머리카락 굵기 정도</td></tr>
-  <tr><td>10 mTorr</td><td>약 5 mm</td><td>식각 공정 압력대</td></tr>
-  <tr><td>1 mTorr</td><td>약 5 cm</td><td>챔버 크기에 가까워진다</td></tr>
-  <tr><td>10⁻⁶ Torr</td><td>약 51 m</td><td>챔버 벽에만 부딪힌다</td></tr>
+  <tr><th>압력</th><th>분자 수 밀도 n (300 K)</th></tr>
+  <tr><td>760 Torr (대기압)</td><td>2.4 × 10<sup>25</sup> /m³</td></tr>
+  <tr><td>1 Torr</td><td>3.2 × 10<sup>22</sup> /m³</td></tr>
+  <tr><td>1 mTorr</td><td>3.2 × 10<sup>19</sup> /m³</td></tr>
+  <tr><td>10<sup>-6</sup> Torr</td><td>3.2 × 10<sup>16</sup> /m³</td></tr>
 </table>
-<p>압력이 한 자릿수 내려갈 때마다 λ가 한 자릿수 늘어난다. 대기압에서 10<sup>-6</sup> Torr까지 가면 아홉 자릿수 차이다.</p>
+<p>10<sup>-6</sup> Torr를 "고진공"이라 부르지만, 1 cm³ 안에 여전히 분자가 320억 개 남아 있다. 진공은 분자가 적어서 생기는 효과를 쓰는 상태다. 그 효과는 셋으로 나눠 볼 수 있다. 분자끼리 얼마나 자주 부딪히나, 표면에 얼마나 빨리 쌓이나, 전자가 이온화를 얼마나 잘 일으키나.</p>
 
-<h3>흐름이 바뀐다: 크누센 수</h3>
-<p>λ를 챔버나 배관 크기 L로 나눈 값이 크누센 수(Kn = λ/L)다. 이 값으로 기체가 어떻게 흐르는지가 갈린다.</p>
-<table>
-  <tr><th>영역</th><th>Kn</th><th>기체의 움직임</th></tr>
-  <tr><td>점성류</td><td>&lt; 0.01</td><td>분자끼리 부딪히며 덩어리로 흐른다. 압력차가 밀어낸다</td></tr>
-  <tr><td>중간류</td><td>0.01 ~ 0.5</td><td>두 성질이 섞인다</td></tr>
-  <tr><td>분자류</td><td>&gt; 0.5</td><td>분자가 벽과 벽 사이를 혼자 날아다닌다. 밀어낼 수 없고, 우연히 펌프 입구로 들어온 분자만 빠진다</td></tr>
-</table>
-<p>배관 지름 10 cm라면 Kn = 0.01이 λ = 1 mm, 약 50 mTorr이고, Kn = 0.5가 λ = 5 cm, 약 1 mTorr이다. 그 사이가 중간류다. 펌프를 한 대로 끝낼 수 없는 이유가 여기서 나온다.</p>
-
+<h2 id="s3">평균자유행로: 얼마나 날아가야 부딪히나</h2>
 <figure class="fig">
-<svg viewBox="0 0 640 260" role="img" aria-label="압력에 따른 평균자유행로와 펌프 작동 영역">
-  <g stroke="currentColor" fill="none" stroke-width="1.2">
-    <path d="M60 30 V200 H610"/>
-  </g>
-  <g font-size="12" fill="currentColor" text-anchor="middle">
-    <text x="90" y="218">10²</text><text x="170" y="218">1</text><text x="250" y="218">10⁻²</text><text x="330" y="218">10⁻⁴</text><text x="410" y="218">10⁻⁶</text><text x="490" y="218">10⁻⁸</text>
-    <text x="335" y="240">압력 (Torr), 오른쪽으로 갈수록 낮다</text>
-  </g>
-  <g font-size="12" fill="currentColor" text-anchor="end">
-    <text x="54" y="198">100 nm</text><text x="54" y="146">10 μm</text><text x="54" y="94">1 mm</text><text x="54" y="42">10 cm</text>
-  </g>
-  <path d="M90 176 L314 30" stroke="var(--accent)" stroke-width="2.5" fill="none"/>
-  <text x="235" y="70" font-size="13" fill="var(--accent)">평균자유행로 λ</text>
-  <g font-size="12" fill="currentColor">
-    <rect x="90" y="150" width="190" height="16" fill="var(--code)" stroke="currentColor"/>
-    <text x="96" y="162">건식/로터리 펌프 (러핑)</text>
-    <rect x="230" y="172" width="290" height="16" fill="var(--code)" stroke="currentColor"/>
-    <text x="236" y="184">터보분자펌프 (TMP), 뒤에 러핑 펌프가 받쳐 줌</text>
-  </g>
+<svg viewBox="0 0 620 245" style="width:min(620px,100%)" role="img" aria-label="충돌 원통. 지름 d인 분자가 날아가면 중심 사이 거리가 d 안에 드는 분자와 부딪히므로, 반지름 d 원통 안에 중심이 있는 분자가 충돌 상대다.">
+<ellipse cx="90" cy="120" rx="22" ry="44" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M90.0 76.0 L520.0 76.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M90.0 164.0 L520.0 164.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<ellipse cx="520" cy="120" rx="22" ry="44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="90" cy="120" r="22" fill="var(--accent)" fill-opacity="0.25" stroke="var(--accent)"/>
+<path d="M112.0 120.0 L560.0 120.0" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+<path d="M560 120 l-9 -5 v10 z" fill="var(--accent)"/>
+<circle cx="170" cy="98" r="11" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="250" cy="150" r="11" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="330" cy="85" r="11" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="400" cy="140" r="11" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="470" cy="108" r="11" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="210" cy="40" r="11" fill="none" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="300" cy="200" r="11" fill="none" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="450" cy="205" r="11" fill="none" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="380" cy="30" r="11" fill="none" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<circle cx="160" cy="190" r="11" fill="none" fill-opacity="0.15" stroke="currentColor" stroke-width="1.1"/>
+<path d="M50.0 76.0 L50.0 164.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="44.0" y="124.0" font-size="12" text-anchor="end" fill="currentColor" >2d</text>
+<text x="305.0" y="230.0" font-size="12" text-anchor="middle" fill="currentColor" >길이 L 동안 쓸고 가는 부피 = πd² · L</text>
+<text x="565.0" y="112.0" font-size="12" text-anchor="start" fill="var(--accent)" >v</text>
+<text x="90.0" y="64.0" font-size="11" text-anchor="middle" fill="var(--accent)" >날아가는 분자 (지름 d)</text>
 </svg>
-<figcaption>압력과 λ는 반비례한다(양 축 로그 눈금이라 직선). 10⁻⁶ Torr의 λ 51 m는 그림 밖이다. 펌프마다 일하는 압력대가 다르다.</figcaption>
+<figcaption>분자 지름을 d라 하면, 날아가는 분자는 중심 사이 거리가 d 안에 들어오는 분자와 부딪힌다. 그래서 반지름 d, 단면적 πd²인 원통 안에 중심이 있는 분자가 충돌 상대가 된다.</figcaption>
 </figure>
-
-<h3>그래서 펌프를 이어 쓴다</h3>
-<p><b>러핑 펌프</b>(로터리, 요즘 팹은 오일이 없는 건식 펌프)는 기체를 공간에 가두고 압축해서 내보낸다. 점성류에서 잘 듣고, 대기압에서 약 10<sup>-3</sup> Torr 근처까지 담당한다.</p>
-<p><b>터보분자펌프</b>는 날개를 분당 수만 회 돌려, 날아든 분자를 아래쪽으로 쳐 낸다. 상온 질소 분자의 평균 속도는 √(8kT/πm) ≈ 476 m/s이고, TMP 날개 끝 속도도 수백 m/s로 같은 크기다. 분자가 혼자 날아다니는 분자류에서만 이 방식이 통한다. 출구 쪽 압력이 높으면 날개가 분자를 쳐 내지 못하므로 러핑 펌프가 출구를 낮게 받쳐 줘야 한다. 그래서 순서는 늘 러핑 펌프로 먼저 빼고, 압력이 충분히 내려간 뒤 TMP 쪽 밸브를 연다.</p>
-<p>압력을 재는 게이지도 압력대마다 다르다. 피라니 게이지는 기체의 열전도로 저진공을 재고, 이온 게이지는 고진공을 잰다. 공정 압력 제어에는 격막이 휘는 정도로 재는 정전용량 마노미터를 쓰는데, 가스 종류와 무관하게 값이 나오기 때문이다.</p>
-
-<h3>공정 압력은 왜 mTorr ~ Torr인가</h3>
-<p>진공이 높을수록 좋은 건 아니다. 플라즈마 식각이 수~수십 mTorr에서 도는 이유를 λ로 보면 이렇다.</p>
+<p>길이 L을 날아가는 동안 쓸고 지나가는 부피는 πd²L이고, 그 안의 분자 수는 nπd²L이다. 이 값이 1이 되는 길이가 평균자유행로 λ다. 주변 분자도 움직인다는 것을 반영하면 상대 속도 때문에 √2가 붙는다.</p>
+<pre>λ = 1 / (√2 · n · πd²) = kT / (√2 · π d² · p)</pre>
+<p>질소(d ≈ 0.37 nm), 300 K면 λ · p ≈ 6.8 × 10<sup>-3</sup> m·Pa다. Torr로 바꾸면 λ(cm) ≈ 5 × 10<sup>-3</sup> / p(Torr)로 외우기 쉽다.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 292" style="width:min(640px,100%)" role="img" aria-label="압력에 따른 평균자유행로. 대기압 67 nm에서 압력이 한 자릿수 내려갈 때마다 한 자릿수씩 길어져 10 mTorr에서 5 mm가 된다. 30 cm 챔버 기준으로 점성류, 중간류, 분자류 영역을 표시했다.">
+<path d="M80.0 30.0 L80.0 250.0 L600.0 250.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M132.0 250.0 L132.0 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="132.0" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >10²</text>
+<path d="M236.0 250.0 L236.0 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="236.0" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >1</text>
+<path d="M340.0 250.0 L340.0 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="340.0" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >10⁻²</text>
+<path d="M444.0 250.0 L444.0 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="444.0" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >10⁻⁴</text>
+<path d="M548.0 250.0 L548.0 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="548.0" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >10⁻⁶</text>
+<path d="M76.0 210.0 L80.0 210.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="214.0" font-size="11" text-anchor="end" fill="currentColor" >1 μm</text>
+<path d="M76.0 150.0 L80.0 150.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="154.0" font-size="11" text-anchor="end" fill="currentColor" >1 mm</text>
+<path d="M76.0 90.0 L80.0 90.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="94.0" font-size="11" text-anchor="end" fill="currentColor" >1 m</text>
+<path d="M76.0 30.0 L80.0 30.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="34.0" font-size="11" text-anchor="end" fill="currentColor" >1 km</text>
+<text x="600.0" y="286.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">압력 (Torr), 오른쪽일수록 낮다 →</text>
+<text x="84.0" y="22.0" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">평균자유행로 λ</text>
+<path d="M80.0 100.5 L600.0 100.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+<text x="596.0" y="95.5" font-size="10" text-anchor="end" fill="currentColor" opacity="0.8">챔버 30 cm</text>
+<path d="M80.0 120.5 L600.0 120.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+<text x="596.0" y="115.5" font-size="10" text-anchor="end" fill="currentColor" opacity="0.8">전극 간격 3 cm</text>
+<path d="M80.0 150.0 L600.0 150.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+<text x="596.0" y="145.0" font-size="10" text-anchor="end" fill="currentColor" opacity="0.8">시스 ~1 mm</text>
+<path d="M80.0 235.8 L85.2 233.8 L90.4 231.8 L95.6 229.8 L100.8 227.8 L106.0 225.8 L111.2 223.8 L116.4 221.8 L121.6 219.8 L126.8 217.8 L132.0 215.8 L137.2 213.8 L142.4 211.8 L147.6 209.8 L152.8 207.8 L158.0 205.8 L163.2 203.8 L168.4 201.8 L173.6 199.8 L178.8 197.8 L184.0 195.8 L189.2 193.8 L194.4 191.8 L199.6 189.8 L204.8 187.8 L210.0 185.8 L215.2 183.8 L220.4 181.8 L225.6 179.8 L230.8 177.8 L236.0 175.8 L241.2 173.8 L246.4 171.8 L251.6 169.8 L256.8 167.8 L262.0 165.8 L267.2 163.8 L272.4 161.8 L277.6 159.8 L282.8 157.8 L288.0 155.8 L293.2 153.8 L298.4 151.8 L303.6 149.8 L308.8 147.8 L314.0 145.8 L319.2 143.8 L324.4 141.8 L329.6 139.8 L334.8 137.8 L340.0 135.8 L345.2 133.8 L350.4 131.8 L355.6 129.8 L360.8 127.8 L366.0 125.8 L371.2 123.8 L376.4 121.8 L381.6 119.8 L386.8 117.8 L392.0 115.8 L397.2 113.8 L402.4 111.8 L407.6 109.8 L412.8 107.8 L418.0 105.8 L423.2 103.8 L428.4 101.8 L433.6 99.8 L438.8 97.8 L444.0 95.8 L449.2 93.8 L454.4 91.8 L459.6 89.8 L464.8 87.8 L470.0 85.8 L475.2 83.8 L480.4 81.8 L485.6 79.8 L490.8 77.8 L496.0 75.8 L501.2 73.8 L506.4 71.8 L511.6 69.8 L516.8 67.8 L522.0 65.8 L527.2 63.8 L532.4 61.8 L537.6 59.8 L542.8 57.8 L548.0 55.8 L553.2 53.8 L558.4 51.8 L563.6 49.8 L568.8 47.8 L574.0 45.8 L579.2 43.8 L584.4 41.8 L589.6 39.8 L594.8 37.8 L600.0 35.8" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<circle cx="86.2" cy="233.4" r="4" fill="var(--accent)"/>
+<text x="94.2" y="247.4" font-size="11" text-anchor="start" fill="var(--accent)" >대기압 67 nm</text>
+<circle cx="340.0" cy="135.8" r="4" fill="var(--accent)"/>
+<text x="348.0" y="149.8" font-size="11" text-anchor="start" fill="var(--accent)" >10 mTorr 5 mm</text>
+<rect x="328.0" y="30" width="88.3" height="220" fill="currentColor" fill-opacity="0.05"/>
+<text x="204.0" y="44.0" font-size="11" text-anchor="middle" fill="currentColor" >점성류</text>
+<text x="372.1" y="44.0" font-size="11" text-anchor="middle" fill="currentColor" >중간류</text>
+<text x="508.2" y="44.0" font-size="11" text-anchor="middle" fill="currentColor" >분자류</text>
+</svg>
+<figcaption>압력과 평균자유행로. 양 축이 로그라 반비례가 직선으로 보인다. 점선은 장비 안의 길이들이다. 대기압에서는 67 nm라 모든 길이보다 훨씬 짧고, 10 mTorr에서는 5 mm라 플라즈마 시스(약 1 mm)보다 길어진다. 30 cm 챔버를 기준으로 흐름 영역도 나눴다.</figcaption>
+</figure>
+<p>그래프에서 읽을 것은 λ 자체보다 λ와 장비 크기의 비다. 이 비를 크누센 수 Kn = λ/L라 한다. 같은 압력이라도 무엇과 비교하느냐에 따라 의미가 바뀐다.</p>
 <ul>
-  <li>압력이 너무 높으면 λ가 짧아 이온이 웨이퍼 앞 시스(sheath)를 건너는 동안 여러 번 부딪힌다. 방향이 흐트러져 수직으로 깎이지 않는다.</li>
-  <li>압력이 너무 낮으면 전자가 기체 분자와 부딪힐 기회가 적어 이온화가 덜 되고 플라즈마가 유지되지 않는다. 파셴 곡선에서 방전 전압이 최소가 되는 압력이 있는 것도 이 균형 때문이다.</li>
+  <li>챔버 30 cm와 비교하면, 약 17 mTorr 위는 점성류(Kn &lt; 0.01), 약 0.3 mTorr 아래는 분자류(Kn &gt; 0.5)다.</li>
+  <li>플라즈마 시스 약 1 mm와 비교하면, 10 mTorr에서 이온은 시스를 거의 부딪히지 않고 건넌다. 1 Torr에서는 수십 번 부딪힌다. 뒤의 식각 이야기가 여기서 나온다.</li>
 </ul>
-<p>그래서 챔버는 일단 고진공까지 빼서 공기와 수분을 걷어 낸 뒤, 공정 가스를 MFC로 흘리면서 스로틀 밸브로 배기 속도를 조절해 목표 압력에 맞춘다.</p>
 
-<h3>데이터로 이어지는 지점</h3>
-<p>설비 쪽 FDC가 실시간으로 보는 값 중 진공과 직결되는 것들을 정리했다.</p>
+<h2 id="s4">흐름이 바뀌면 펌프가 바뀐다</h2>
+<figure class="fig">
+<svg viewBox="0 0 620 225" style="width:min(620px,100%)" role="img" aria-label="점성류에서는 분자가 서로 밀며 함께 흐르고, 분자류에서는 분자가 벽 사이를 따로 튀다가 우연히 펌프 입구에 닿은 것만 빠진다.">
+<path d="M20.0 50.0 L290.0 50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M20.0 170.0 L290.0 170.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="155.0" y="30.0" font-size="12" text-anchor="middle" fill="currentColor" >점성류 (λ ≪ 배관)</text>
+<rect x="270" y="50" width="20" height="120" fill="currentColor" fill-opacity="0.08"/>
+<text x="280.0" y="190.0" font-size="11" text-anchor="middle" fill="currentColor" >펌프</text>
+<path d="M330.0 50.0 L600.0 50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M330.0 170.0 L600.0 170.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="465.0" y="30.0" font-size="12" text-anchor="middle" fill="currentColor" >분자류 (λ ≫ 배관)</text>
+<rect x="580" y="50" width="20" height="120" fill="currentColor" fill-opacity="0.08"/>
+<text x="590.0" y="190.0" font-size="11" text-anchor="middle" fill="currentColor" >펌프</text>
+<circle cx="50.2" cy="146.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="191.8" cy="84.5" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="131.5" cy="104.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="166.6" cy="140.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="41.1" cy="60.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="208.0" cy="103.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="191.5" cy="58.2" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="120.2" cy="133.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="71.5" cy="156.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="222.8" cy="61.2" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="25.7" cy="114.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="231.3" cy="97.6" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="68.7" cy="101.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="26.5" cy="81.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="118.5" cy="109.6" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="72.4" cy="82.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="69.2" cy="105.8" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="85.2" cy="60.2" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="208.5" cy="115.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="164.5" cy="77.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="243.3" cy="147.4" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="47.2" cy="92.6" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="182.3" cy="132.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="230.7" cy="101.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="206.8" cy="127.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="88.3" cy="119.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="218.6" cy="146.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="133.7" cy="119.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="27.8" cy="83.2" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="199.4" cy="101.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="58.9" cy="115.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="178.2" cy="128.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="104.3" cy="103.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="134.4" cy="139.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="137.2" cy="98.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="130.2" cy="61.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="29.8" cy="131.2" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="241.2" cy="119.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="108.6" cy="75.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="133.0" cy="160.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="193.4" cy="114.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="213.6" cy="82.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="135.6" cy="157.1" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="150.0" cy="105.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="80.6" cy="115.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="235.4" cy="58.6" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="196.3" cy="143.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="219.4" cy="135.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="202.1" cy="111.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="146.3" cy="102.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="32.6" cy="148.5" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="148.2" cy="78.8" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="133.6" cy="108.4" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="100.3" cy="94.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="141.2" cy="122.8" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="157.8" cy="105.6" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="26.3" cy="81.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="59.9" cy="118.8" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="213.7" cy="141.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="199.3" cy="142.9" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="77.4" cy="145.5" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="171.5" cy="66.7" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="23.8" cy="59.5" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="190.0" cy="84.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="44.6" cy="123.0" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="97.5" cy="65.2" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="55.9" cy="112.8" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="57.8" cy="86.4" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="180.1" cy="105.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<circle cx="92.5" cy="107.3" r="3" fill="currentColor" fill-opacity="0.55"/>
+<path d="M40.0 80.0 L220.0 80.0" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+<path d="M226 80 l-8 -4 v8 z" fill="var(--accent)"/>
+<path d="M40.0 110.0 L220.0 110.0" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+<path d="M226 110 l-8 -4 v8 z" fill="var(--accent)"/>
+<path d="M40.0 140.0 L220.0 140.0" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+<path d="M226 140 l-8 -4 v8 z" fill="var(--accent)"/>
+<text x="135.0" y="210.0" font-size="11" text-anchor="middle" fill="currentColor" >서로 밀며 덩어리로 흐른다</text>
+<circle cx="370" cy="80" r="3" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="420" cy="150" r="3" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="480" cy="95" r="3" fill="currentColor" fill-opacity="0.7"/>
+<circle cx="530" cy="130" r="3" fill="currentColor" fill-opacity="0.7"/>
+<path d="M370.0 80.0 L400.0 50.0 L440.0 170.0 L470.0 50.0" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path d="M420.0 150.0 L390.0 170.0 L360.0 50.0" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path d="M480.0 95.0 L520.0 50.0 L560.0 120.0 L580.0 100.0" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path d="M530.0 130.0 L500.0 170.0 L475.0 120.0" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="465.0" y="210.0" font-size="11" text-anchor="middle" fill="currentColor" >벽과 벽 사이를 혼자 튄다. 펌프 입구에 닿은 것만 빠진다</text>
+</svg>
+<figcaption>점성류에서는 분자가 서로 밀며 덩어리로 흐르므로 압력 차가 기체를 밀어낸다. 분자류에서는 분자가 벽 사이를 따로 튀고, 우연히 펌프 입구에 닿은 분자만 빠진다.</figcaption>
+</figure>
+<p>점성류에서는 기체를 공간에 가두고 압축해 내보내는 펌프가 잘 듣는다. 로터리 펌프와 요즘 팹의 건식 펌프가 여기에 해당하고, 대기압에서 10<sup>-2</sup>~10<sup>-3</sup> Torr까지를 맡는다. 분자류에 들어가면 압축할 덩어리가 없다. 이때는 터보분자펌프(TMP)가 날개를 분당 수만 회 돌려, 입구로 들어온 분자를 아래로 쳐 낸다.</p>
+<p>TMP가 왜 분자류에서만 되는지는 속도를 비교하면 보인다. 기체 분자의 평균 속도는 v̄ = √(8kT/πm)이고, 질소는 300 K에서 476 m/s다. TMP 날개 끝 속도도 수백 m/s로 같은 크기라, 날개가 분자에 아래쪽 운동량을 실어 줄 수 있다. 출구 쪽 압력이 높아 λ가 날개 간격보다 짧아지면, 쳐 낸 분자가 곧바로 다른 분자와 부딪혀 되돌아온다. 그래서 TMP 출구는 러핑 펌프가 늘 낮게 받쳐 줘야 하고, 챔버는 러핑으로 먼저 뺀 뒤 TMP 밸브를 연다.</p>
+<p>게이지도 같은 이유로 압력대마다 다르다. 피라니 게이지는 기체가 열선의 열을 빼앗는 정도로 압력을 잰다. 열전도가 압력에 비례하는 범위(대략 10<sup>-3</sup>~10 Torr)에서만 쓸 수 있다. 그보다 높으면 열전도가 압력과 거의 무관해지고, 낮으면 너무 작아 열선의 복사 손실에 묻힌다. 고진공은 기체를 이온화해 이온 전류로 재는 이온 게이지가 맡는다. 공정 압력 제어에는 격막이 휘는 정도를 재는 정전용량 마노미터를 쓴다. 기체 종류에 상관없이 힘 자체를 재기 때문이다.</p>
+
+<h2 id="s5">표면은 1초면 덮인다</h2>
+<p>진공의 두 번째 효과는 표면 오염이다. 단위 면적에 단위 시간당 부딪히는 분자 수(입사 플럭스)는 기체 운동론에서 이렇게 나온다.</p>
+<pre>Φ = n v̄ / 4 = p / √(2π m k T)</pre>
+<p>표면 한 층을 덮는 데 필요한 분자 수를 약 10<sup>19</sup> /m²로 잡고, 부딪힌 분자가 모두 붙는다고 하면(부착 계수 1) 한 층이 덮이는 시간은 이렇다.</p>
 <table>
-  <tr><th>신호</th><th>보는 것</th><th>이상일 때 의심</th></tr>
-  <tr><td>펌프다운 시간</td><td>대기압에서 기준 압력까지 걸린 시간</td><td>리크, 챔버 벽 오염(아웃개싱), 펌프 성능 저하</td></tr>
-  <tr><td>기준 압력</td><td>가스를 안 흘릴 때 도달하는 최저 압력</td><td>p = Q/S. 새는 양 Q가 늘거나 펌프 속도 S가 줄었다</td></tr>
-  <tr><td>압력 상승률(RoR)</td><td>밸브를 닫고 압력이 오르는 속도</td><td>직선으로 계속 오르면 리크, 오르다 완만해지면 아웃개싱</td></tr>
-  <tr><td>스로틀 밸브 개도</td><td>같은 압력을 맞추려고 밸브를 얼마나 여는지</td><td>점점 더 열어야 한다면 펌프나 배관 쪽 배기 능력이 줄고 있다</td></tr>
+  <tr><th>압력</th><th>입사 플럭스 Φ</th><th>한 층이 덮이는 시간</th></tr>
+  <tr><td>10<sup>-3</sup> Torr</td><td>3.8 × 10<sup>21</sup> /m²·s</td><td>약 3 ms</td></tr>
+  <tr><td>10<sup>-6</sup> Torr</td><td>3.8 × 10<sup>18</sup> /m²·s</td><td>약 3 s</td></tr>
+  <tr><td>10<sup>-9</sup> Torr</td><td>3.8 × 10<sup>15</sup> /m²·s</td><td>약 40 분</td></tr>
 </table>
-<p>압력 상승률은 리크량으로 바로 바꿀 수 있다. 50 L 챔버에서 밸브를 닫았더니 1분에 1 mTorr가 올랐다면 Q = V · dp/dt = 50 L × 10<sup>-3</sup> Torr / 60 s ≈ 8 × 10<sup>-4</sup> Torr·L/s다. 이 값을 PM 전후로 비교하면 정비가 제대로 됐는지 숫자로 확인할 수 있다.</p>
-<p>압력 자체는 제어기가 목표값에 붙잡아 두기 때문에 이상이 잘 안 보인다. 대신 그 압력을 맞추느라 밸브가 얼마나 애쓰는지가 먼저 변한다. 제어되는 값보다 제어하는 쪽 신호를 봐야 한다는 점이 이번 주에 가장 새로웠다.</p>
+<p>10<sup>-6</sup> Torr에서도 몇 초면 표면이 남은 기체로 한 겹 덮일 수 있다. 공정 전에 챔버를 고진공까지 빼는 이유가 여기 있다. 목표는 수분과 산소 같은 원치 않는 기체의 몫을 공정 가스보다 충분히 작게 만드는 것이다. 이렇게 보면 Back to Basics의 질문 절반이 풀린다. 고진공으로 빼는 건 공기를 걷어 내는 단계이고, 그다음 채우는 가스는 일부러 고른 기체라 오염이 아니다.</p>
 
-<h2 id="s3">3. 회고</h2>
-<p><b>어려웠던 점.</b> TMP를 왜 대기압에서 바로 못 돌리는지가 처음엔 잘 안 와닿았다. 평균자유행로 표를 직접 계산해 보고 나서야, 대기압에서는 분자가 날개에 닿기 전에 다른 분자와 수없이 부딪혀 날개가 할 일이 없다는 게 이해됐다.</p>
-<p><b>다음 주 계획.</b> 이번 주에 들은 CCP와 ICP를 같은 방식으로 정리할 생각이다. 두 방식에서 이온 밀도와 이온 에너지를 각각 무엇이 정하는지, 그게 식각 데이터의 어느 항목으로 나타나는지 보겠다.</p>
+<h2 id="s6">펌프다운 곡선 읽기</h2>
+<p>챔버의 압력 변화는 기체 수지 하나로 쓸 수 있다.</p>
+<pre>V · dp/dt = −S · p + Q</pre>
+<p>V는 챔버 부피, S는 펌프 배기 속도, Q는 벽에서 나오거나 새어 들어오는 기체량(Torr·L/s)이다. Q가 작을 때는 p ∝ e<sup>−t/τ</sup>, τ = V/S로 지수적으로 떨어지고, 충분히 시간이 지나면 dp/dt ≈ 0이 되어 p ≈ Q/S에 머문다.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 292" style="width:min(640px,100%)" role="img" aria-label="50 L 챔버를 대기압에서 빼는 압력 곡선 계산. 처음에는 러핑 펌프로 지수적으로 떨어지고, TMP로 바꾼 뒤에는 벽에서 나오는 기체 때문에 시간에 반비례해서만 천천히 내려간다.">
+<path d="M80.0 30.0 L80.0 250.0 L600.0 250.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M80.0 250.0 L80.0 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="80.0" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >1 s</text>
+<path d="M200.9 250.0 L200.9 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="200.9" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >10 s</text>
+<path d="M321.8 250.0 L321.8 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="321.8" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >100 s</text>
+<path d="M442.7 250.0 L442.7 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="442.7" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >1000 s</text>
+<path d="M563.6 250.0 L563.6 254.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="563.6" y="268.0" font-size="11" text-anchor="middle" fill="currentColor" >10⁴ s</text>
+<path d="M76.0 250.0 L80.0 250.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="254.0" font-size="11" text-anchor="end" fill="currentColor" >10⁻⁹</text>
+<path d="M76.0 195.0 L80.0 195.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="199.0" font-size="11" text-anchor="end" fill="currentColor" >10⁻⁶</text>
+<path d="M76.0 140.0 L80.0 140.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="144.0" font-size="11" text-anchor="end" fill="currentColor" >10⁻³</text>
+<path d="M76.0 85.0 L80.0 85.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="89.0" font-size="11" text-anchor="end" fill="currentColor" >1</text>
+<path d="M76.0 30.0 L80.0 30.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="34.0" font-size="11" text-anchor="end" fill="currentColor" >10³</text>
+<text x="600.0" y="286.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">시간 (로그) →</text>
+<text x="84.0" y="22.0" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">압력 (Torr, 로그)</text>
+<path d="M80.5 33.4 L81.9 33.5 L83.3 33.5 L84.6 33.6 L86.0 33.7 L87.4 33.7 L88.7 33.8 L90.1 33.9 L91.4 34.0 L92.8 34.0 L94.2 34.1 L95.5 34.2 L96.9 34.3 L98.3 34.4 L99.6 34.5 L101.0 34.6 L102.4 34.6 L103.7 34.7 L105.1 34.8 L106.4 34.9 L107.8 35.0 L109.2 35.2 L110.5 35.3 L111.9 35.4 L113.3 35.5 L114.6 35.6 L116.0 35.7 L117.4 35.9 L118.7 36.0 L120.1 36.1 L121.4 36.3 L122.8 36.4 L124.2 36.5 L125.5 36.7 L126.9 36.8 L128.3 37.0 L129.6 37.1 L131.0 37.3 L132.4 37.5 L133.7 37.6 L135.1 37.8 L136.4 38.0 L137.8 38.2 L139.2 38.4 L140.5 38.6 L141.9 38.8 L143.3 39.0 L144.6 39.2 L146.0 39.4 L147.4 39.6 L148.7 39.8 L150.1 40.1 L151.5 40.3 L152.8 40.5 L154.2 40.8 L155.5 41.1 L156.9 41.3 L158.3 41.6 L159.6 41.9 L161.0 42.2 L162.4 42.5 L163.7 42.8 L165.1 43.1 L166.5 43.4 L167.8 43.7 L169.2 44.0 L170.5 44.4 L171.9 44.7 L173.3 45.1 L174.6 45.5 L176.0 45.9 L177.4 46.2 L178.7 46.6 L180.1 47.1 L181.5 47.5 L182.8 47.9 L184.2 48.4 L185.5 48.8 L186.9 49.3 L188.3 49.8 L189.6 50.3 L191.0 50.8 L192.4 51.3 L193.7 51.8 L195.1 52.4 L196.5 52.9 L197.8 53.5 L199.2 54.1 L200.5 54.7 L201.9 55.3 L203.3 56.0 L204.6 56.6 L206.0 57.3 L207.4 58.0 L208.7 58.7 L210.1 59.4 L211.5 60.2 L212.8 61.0 L214.2 61.8 L215.6 62.6 L216.9 63.4 L218.3 64.2 L219.6 65.1 L221.0 66.0 L222.4 66.9 L223.7 67.9 L225.1 68.9 L226.5 69.8 L227.8 70.9 L229.2 71.9 L230.6 73.0 L231.9 74.1 L233.3 75.2 L234.6 76.4 L236.0 77.6 L237.4 78.8 L238.7 80.1 L240.1 81.4 L241.5 82.7 L242.8 84.0 L244.2 85.4 L245.6 86.8 L246.9 88.3 L248.3 89.8 L249.6 91.3 L251.0 92.9 L252.4 94.5 L253.7 96.2 L255.1 97.8 L256.5 99.6 L257.8 101.3 L259.2 103.1 L260.6 104.9 L261.9 149.3 L263.3 180.9 L264.6 181.6 L266.0 181.8 L267.4 182.0 L268.7 182.2 L270.1 182.4 L271.5 182.7 L272.8 182.9 L274.2 183.1 L275.6 183.3 L276.9 183.5 L278.3 183.7 L279.6 183.9 L281.0 184.1 L282.4 184.3 L283.7 184.5 L285.1 184.7 L286.5 184.9 L287.8 185.1 L289.2 185.3 L290.6 185.6 L291.9 185.8 L293.3 186.0 L294.7 186.2 L296.0 186.4 L297.4 186.6 L298.7 186.8 L300.1 187.0 L301.5 187.2 L302.8 187.4 L304.2 187.6 L305.6 187.8 L306.9 188.0 L308.3 188.2 L309.7 188.5 L311.0 188.7 L312.4 188.9 L313.7 189.1 L315.1 189.3 L316.5 189.5 L317.8 189.7 L319.2 189.9 L320.6 190.1 L321.9 190.3 L323.3 190.5 L324.7 190.7 L326.0 190.9 L327.4 191.1 L328.7 191.4 L330.1 191.6 L331.5 191.8 L332.8 192.0 L334.2 192.2 L335.6 192.4 L336.9 192.6 L338.3 192.8 L339.7 193.0 L341.0 193.2 L342.4 193.4 L343.7 193.6 L345.1 193.8 L346.5 194.0 L347.8 194.3 L349.2 194.5 L350.6 194.7 L351.9 194.9 L353.3 195.1 L354.7 195.3 L356.0 195.5 L357.4 195.7 L358.8 195.9 L360.1 196.1 L361.5 196.3 L362.8 196.5 L364.2 196.7 L365.6 196.9 L366.9 197.1 L368.3 197.4 L369.7 197.6 L371.0 197.8 L372.4 198.0 L373.8 198.2 L375.1 198.4 L376.5 198.6 L377.8 198.8 L379.2 199.0 L380.6 199.2 L381.9 199.4 L383.3 199.6 L384.7 199.8 L386.0 200.0 L387.4 200.2 L388.8 200.5 L390.1 200.7 L391.5 200.9 L392.8 201.1 L394.2 201.3 L395.6 201.5 L396.9 201.7 L398.3 201.9 L399.7 202.1 L401.0 202.3 L402.4 202.5 L403.8 202.7 L405.1 202.9 L406.5 203.1 L407.8 203.4 L409.2 203.6 L410.6 203.8 L411.9 204.0 L413.3 204.2 L414.7 204.4 L416.0 204.6 L417.4 204.8 L418.8 205.0 L420.1 205.2 L421.5 205.4 L422.8 205.6 L424.2 205.8 L425.6 206.0 L426.9 206.2 L428.3 206.5 L429.7 206.7 L431.0 206.9 L432.4 207.1 L433.8 207.3 L435.1 207.5 L436.5 207.7 L437.9 207.9 L439.2 208.1 L440.6 208.3 L441.9 208.5 L443.3 208.7 L444.7 208.9 L446.0 209.1 L447.4 209.3 L448.8 209.6 L450.1 209.8 L451.5 210.0 L452.9 210.2 L454.2 210.4 L455.6 210.6 L456.9 210.8 L458.3 211.0 L459.7 211.2 L461.0 211.4 L462.4 211.6 L463.8 211.8 L465.1 212.0 L466.5 212.2 L467.9 212.5 L469.2 212.7 L470.6 212.9 L471.9 213.1 L473.3 213.3 L474.7 213.5 L476.0 213.7 L477.4 213.9 L478.8 214.1 L480.1 214.3 L481.5 214.5 L482.9 214.7 L484.2 214.9 L485.6 215.1 L486.9 215.3 L488.3 215.6 L489.7 215.8 L491.0 216.0 L492.4 216.2 L493.8 216.4 L495.1 216.6 L496.5 216.8 L497.9 217.0 L499.2 217.2 L500.6 217.4 L502.0 217.6 L503.3 217.8 L504.7 218.0 L506.0 218.2 L507.4 218.4 L508.8 218.7 L510.1 218.9 L511.5 219.1 L512.9 219.3 L514.2 219.5 L515.6 219.7 L517.0 219.9 L518.3 220.1 L519.7 220.3 L521.0 220.5 L522.4 220.7 L523.8 220.9 L525.1 221.1 L526.5 221.3 L527.9 221.6 L529.2 221.8 L530.6 222.0 L532.0 222.2 L533.3 222.4 L534.7 222.6 L536.0 222.8 L537.4 223.0 L538.8 223.2 L540.1 223.4 L541.5 223.6 L542.9 223.8 L544.2 224.0 L545.6 224.2 L547.0 224.4 L548.3 224.7 L549.7 224.9 L551.0 225.1 L552.4 225.3 L553.8 225.5 L555.1 225.7 L556.5 225.9 L557.9 226.1 L559.2 226.3 L560.6 226.5 L562.0 226.7 L563.3 226.9 L564.7 227.1 L566.1 227.3 L567.4 227.5 L568.8 227.8 L570.1 228.0 L571.5 228.2 L572.9 228.4 L574.2 228.6 L575.6 228.8 L577.0 229.0 L578.3 229.2 L579.7 229.4 L581.1 229.6 L582.4 229.8 L583.8 230.0 L585.1 230.2 L586.5 230.4 L587.9 230.6 L589.2 230.9 L590.6 231.1 L592.0 231.3 L593.3 231.5 L594.7 231.7 L596.1 231.9 L597.4 232.1 L598.8 232.3" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M260.8 30.0 L260.8 250.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<text x="265.8" y="42.0" font-size="11" text-anchor="start" fill="currentColor" >TMP 밸브 열림</text>
+<text x="116.4" y="112.9" font-size="11" text-anchor="start" fill="currentColor" >① 러핑: 부피 속 기체</text>
+<text x="116.4" y="125.7" font-size="11" text-anchor="start" fill="currentColor" >p ∝ e<tspan baseline-shift="super" font-size="8">−t/τ</tspan>, τ = V/S</text>
+<text x="379.5" y="158.3" font-size="11" text-anchor="start" fill="currentColor" >② 벽에서 나오는 기체가 지배</text>
+<text x="379.5" y="174.3" font-size="11" text-anchor="start" fill="currentColor" >p ≈ Q(t)/S ∝ 1/t</text>
+</svg>
+<figcaption>50 L 챔버를 러핑 펌프(15 L/s)로 빼다가 80 mTorr에서 TMP(400 L/s)로 넘기는 경우를 위 식으로 계산했다. 벽 기체 방출 Q는 시간에 반비례해 줄어든다고 뒀다. ① 구간은 부피 속 기체를 빼는 구간이라 30초 안에 끝나고, ② 구간은 벽에서 나오는 기체가 압력을 정해 p ∝ 1/t로 천천히 내려간다.</figcaption>
+</figure>
+<p>곡선이 두 구간으로 나뉜다는 게 요점이다. 부피 속 기체는 τ = V/S만 지나면 빠진다. 그 뒤에는 챔버 벽에 붙어 있던 수분이 천천히 떨어져 나오는 속도가 압력을 정한다. 펌프를 더 큰 걸로 바꿔도 ② 구간은 Q/S로 내려갈 뿐이고, 벽을 굽거나(bake) 대기에 덜 노출시켜 Q를 줄이는 쪽이 더 듣는다. 로드락을 두고 공정 챔버는 대기에 열지 않는 이유도 같다.</p>
+
+<h2 id="s7">공정 압력은 왜 mTorr인가</h2>
+<p>이제 Back to Basics의 나머지 절반이다. 플라즈마를 켜려면 전자가 전계에서 에너지를 얻어 기체 분자를 이온화해야 한다. 압력이 이 과정을 양쪽에서 막는다.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 282" style="width:min(640px,100%)" role="img" aria-label="아르곤의 파셴 곡선 계산. 압력과 전극 간격의 곱이 약 1.0 Torr·cm일 때 방전 전압이 가장 낮고, 그보다 낮거나 높으면 더 높은 전압이 필요하다.">
+<path d="M80.0 30.0 L80.0 240.0 L600.0 240.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M113.9 240.0 L113.9 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="113.9" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >0.3</text>
+<path d="M214.7 240.0 L214.7 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="214.7" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >1</text>
+<path d="M407.3 240.0 L407.3 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="407.3" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >10</text>
+<path d="M600.0 240.0 L600.0 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="600.0" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >100</text>
+<path d="M76.0 240.0 L80.0 240.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="244.0" font-size="11" text-anchor="end" fill="currentColor" >100</text>
+<path d="M76.0 172.2 L80.0 172.2" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="176.2" font-size="11" text-anchor="end" fill="currentColor" >300</text>
+<path d="M76.0 97.8 L80.0 97.8" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="101.8" font-size="11" text-anchor="end" fill="currentColor" >1000</text>
+<path d="M76.0 30.0 L80.0 30.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="34.0" font-size="11" text-anchor="end" fill="currentColor" >3000</text>
+<text x="600.0" y="276.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">p·d (Torr·cm, 로그) →</text>
+<text x="84.0" y="22.0" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">방전 개시 전압 (V)</text>
+<path d="M137.8 56.7 L141.7 103.9 L145.5 128.3 L149.4 144.3 L153.2 155.9 L157.1 164.7 L160.9 171.7 L164.8 177.3 L168.6 181.9 L172.5 185.7 L176.3 188.9 L180.2 191.5 L184.0 193.7 L187.9 195.5 L191.7 197.0 L195.6 198.2 L199.5 199.1 L203.3 199.8 L207.2 200.4 L211.0 200.7 L214.9 200.9 L218.7 201.0 L222.6 200.9 L226.4 200.7 L230.3 200.4 L234.1 200.0 L238.0 199.5 L241.8 198.9 L245.7 198.3 L249.5 197.5 L253.4 196.7 L257.3 195.8 L261.1 194.9 L265.0 193.9 L268.8 192.9 L272.7 191.8 L276.5 190.6 L280.4 189.5 L284.2 188.2 L288.1 186.9 L291.9 185.6 L295.8 184.3 L299.6 182.9 L303.5 181.5 L307.3 180.0 L311.2 178.6 L315.1 177.0 L318.9 175.5 L322.8 173.9 L326.6 172.4 L330.5 170.7 L334.3 169.1 L338.2 167.4 L342.0 165.8 L345.9 164.0 L349.7 162.3 L353.6 160.6 L357.4 158.8 L361.3 157.0 L365.1 155.2 L369.0 153.4 L372.9 151.6 L376.7 149.7 L380.6 147.8 L384.4 146.0 L388.3 144.1 L392.1 142.1 L396.0 140.2 L399.8 138.3 L403.7 136.3 L407.5 134.4 L411.4 132.4 L415.2 130.4 L419.1 128.4 L422.9 126.4 L426.8 124.4 L430.7 122.3 L434.5 120.3 L438.4 118.2 L442.2 116.2 L446.1 114.1 L449.9 112.0 L453.8 109.9 L457.6 107.8 L461.5 105.7 L465.3 103.6 L469.2 101.5 L473.0 99.3 L476.9 97.2 L480.7 95.0 L484.6 92.9 L488.5 90.7 L492.3 88.5 L496.2 86.3 L500.0 84.1 L503.9 82.0 L507.7 79.8 L511.6 77.5 L515.4 75.3 L519.3 73.1 L523.1 70.9 L527.0 68.6 L530.8 66.4 L534.7 64.2 L538.5 61.9 L542.4 59.7 L546.3 57.4 L550.1 55.1 L554.0 52.8 L557.8 50.6 L561.7 48.3 L565.5 46.0 L569.4 43.7 L573.2 41.4 L577.1 39.1 L580.9 36.8 L584.8 34.5 L588.6 32.2" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<circle cx="218.4" cy="201.0" r="4" fill="var(--accent)"/>
+<text x="218.4" y="221.0" font-size="11" text-anchor="middle" fill="var(--accent)" >최소 약 188 V</text>
+<text x="95.3" y="72.8" font-size="11" text-anchor="start" fill="currentColor" >← 기체가 모자라</text>
+<text x="95.3" y="87.8" font-size="11" text-anchor="start" fill="currentColor" >전자가 그냥 지나간다</text>
+<text x="591.2" y="72.8" font-size="11" text-anchor="end" fill="currentColor" >충돌이 너무 잦아 →</text>
+<text x="591.2" y="87.8" font-size="11" text-anchor="end" fill="currentColor" >에너지를 못 모은다</text>
+</svg>
+<figcaption>아르곤의 방전 개시 전압을 파셴 식 V = B·pd / (ln(A·pd) − ln ln(1 + 1/γ))으로 계산했다(A = 12 /cm·Torr, B = 180 V/cm·Torr, 이차전자 방출 계수 γ = 0.01). 압력과 전극 간격의 곱 pd가 약 1 Torr·cm일 때 가장 낮은 약 190 V가 든다. 실제 값은 전극 재질과 γ에 따라 달라진다.</figcaption>
+</figure>
+<ul>
+  <li><b>압력이 너무 낮으면</b>(그래프 왼쪽): 전자가 전극 사이를 가로지르는 동안 부딪힐 분자가 모자라 이온화가 덜 일어난다. 더 높은 전압으로 한 번의 충돌에서 더 많이 뽑아야 한다.</li>
+  <li><b>압력이 너무 높으면</b>(오른쪽): λ가 짧아 전자가 이온화 에너지(아르곤 15.8 eV)를 모으기 전에 부딪혀 에너지를 잃는다.</li>
+</ul>
+<p>방전 조건만 보면 Torr 근처가 편하다. 그런데 식각은 수~수십 mTorr에서 돈다. 여기서 앞의 시스 비교가 다시 나온다. 웨이퍼 앞 시스에서 이온이 수백 V로 가속되는데, 10 mTorr라면 이온의 평균자유행로가 수 mm로 시스 두께 1 mm보다 길어서 이온이 거의 부딪히지 않고 수직으로 내리꽂힌다. 1 Torr라면 수십 μm로 짧아져 시스 안에서 수십 번 부딪혀 방향이 흐트러지고, 패턴 옆벽까지 깎인다. 이방성 식각을 하려면 압력을 낮춰야 하고, 낮은 압력에서 방전을 유지하려면 전자를 더 효율적으로 가열해야 한다. 같은 압력에서 이온 밀도를 더 높일 수 있는 ICP가 미세 식각에 쓰이는 이유다.</p>
+<p>정리하면 진공은 두 번 쓰인다. 고진공은 남은 공기의 영향을 지우는 데, 공정 압력은 이온의 충돌 횟수를 고르는 데 쓴다. 두 번째는 λ를 시스 두께에 맞추는 일이다.</p>
+
+<h2 id="s8">데이터로 이어지는 지점</h2>
+<p>위 식들이 그대로 설비 데이터의 해석 규칙이 된다. FDC가 진공 쪽에서 보는 신호를 식과 함께 정리했다.</p>
+<table>
+  <tr><th>신호</th><th>식으로 보면</th><th>이상일 때 의심</th></tr>
+  <tr><td>펌프다운 시간</td><td>① 구간 τ = V/S, ② 구간 p ≈ Q/S</td><td>① 구간이 길어지면 펌프(S), ② 구간이 길어지면 벽 오염이나 리크(Q)</td></tr>
+  <tr><td>기준 압력</td><td>p<sub>base</sub> = Q/S</td><td>Q가 늘었거나 S가 줄었다</td></tr>
+  <tr><td>압력 상승률(RoR)</td><td>밸브를 닫으면 S = 0이라 dp/dt = Q/V</td><td>아래 그래프의 모양으로 리크와 아웃개싱을 가른다</td></tr>
+  <tr><td>스로틀 밸브 개도</td><td>p = Q<sub>gas</sub>/S<sub>eff</sub>를 맞추려고 S<sub>eff</sub>를 조절</td><td>같은 압력에 점점 더 열어야 한다면 펌프나 배관의 실효 배기 속도가 줄고 있다</td></tr>
+</table>
+<figure class="fig">
+<svg viewBox="0 0 640 272" style="width:min(640px,100%)" role="img" aria-label="밸브를 닫은 뒤 압력 상승. 바깥 공기가 새는 리크는 일정한 기울기로 계속 오르고, 벽 흡착 기체가 나오는 아웃개싱은 오르다 평형에 가까워지며 눕는다.">
+<path d="M80.0 30.0 L80.0 230.0 L600.0 230.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M80.0 230.0 L80.0 234.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="80.0" y="248.0" font-size="11" text-anchor="middle" fill="currentColor" >0</text>
+<path d="M253.3 230.0 L253.3 234.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="253.3" y="248.0" font-size="11" text-anchor="middle" fill="currentColor" >200</text>
+<path d="M426.7 230.0 L426.7 234.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="426.7" y="248.0" font-size="11" text-anchor="middle" fill="currentColor" >400</text>
+<path d="M600.0 230.0 L600.0 234.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="600.0" y="248.0" font-size="11" text-anchor="middle" fill="currentColor" >600 s</text>
+<path d="M76.0 230.0 L80.0 230.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="234.0" font-size="11" text-anchor="end" fill="currentColor" >0</text>
+<path d="M76.0 146.7 L80.0 146.7" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="150.7" font-size="11" text-anchor="end" fill="currentColor" >5</text>
+<path d="M76.0 63.3 L80.0 63.3" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="67.3" font-size="11" text-anchor="end" fill="currentColor" >10</text>
+<text x="600.0" y="266.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">밸브 닫은 뒤 시간 →</text>
+<text x="84.0" y="22.0" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">압력 상승 (mTorr)</text>
+<path d="M80.0 230.0 L88.7 227.2 L97.3 224.4 L106.0 221.7 L114.7 218.9 L123.3 216.1 L132.0 213.3 L140.7 210.6 L149.3 207.8 L158.0 205.0 L166.7 202.2 L175.3 199.4 L184.0 196.7 L192.7 193.9 L201.3 191.1 L210.0 188.3 L218.7 185.6 L227.3 182.8 L236.0 180.0 L244.7 177.2 L253.3 174.4 L262.0 171.7 L270.7 168.9 L279.3 166.1 L288.0 163.3 L296.7 160.6 L305.3 157.8 L314.0 155.0 L322.7 152.2 L331.3 149.4 L340.0 146.7 L348.7 143.9 L357.3 141.1 L366.0 138.3 L374.7 135.6 L383.3 132.8 L392.0 130.0 L400.7 127.2 L409.3 124.4 L418.0 121.7 L426.7 118.9 L435.3 116.1 L444.0 113.3 L452.7 110.6 L461.3 107.8 L470.0 105.0 L478.7 102.2 L487.3 99.4 L496.0 96.7 L504.7 93.9 L513.3 91.1 L522.0 88.3 L530.7 85.6 L539.3 82.8 L548.0 80.0 L556.7 77.2 L565.3 74.4 L574.0 71.7 L582.7 68.9 L591.3 66.1 L600.0 63.3" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="496.0" y="86.7" font-size="11" text-anchor="end" fill="var(--accent)" >리크: 직선으로 계속 오른다</text>
+<path d="M80.0 230.0 L88.7 222.0 L97.3 214.6 L106.0 207.9 L114.7 201.7 L123.3 195.9 L132.0 190.7 L140.7 185.8 L149.3 181.3 L158.0 177.2 L166.7 173.5 L175.3 170.0 L184.0 166.8 L192.7 163.8 L201.3 161.1 L210.0 158.7 L218.7 156.4 L227.3 154.3 L236.0 152.3 L244.7 150.5 L253.3 148.9 L262.0 147.4 L270.7 146.0 L279.3 144.7 L288.0 143.5 L296.7 142.5 L305.3 141.5 L314.0 140.5 L322.7 139.7 L331.3 138.9 L340.0 138.2 L348.7 137.6 L357.3 136.9 L366.0 136.4 L374.7 135.9 L383.3 135.4 L392.0 135.0 L400.7 134.6 L409.3 134.2 L418.0 133.9 L426.7 133.6 L435.3 133.3 L444.0 133.0 L452.7 132.8 L461.3 132.6 L470.0 132.4 L478.7 132.2 L487.3 132.0 L496.0 131.8 L504.7 131.7 L513.3 131.6 L522.0 131.4 L530.7 131.3 L539.3 131.2 L548.0 131.1 L556.7 131.0 L565.3 130.9 L574.0 130.9 L582.7 130.8 L591.3 130.7 L600.0 130.7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="591.3" y="123.3" font-size="11" text-anchor="end" fill="currentColor" >아웃개싱: 오르다 눕는다</text>
+</svg>
+<figcaption>밸브를 닫고 압력이 오르는 모양. 바깥 공기가 새는 리크는 Q가 일정해 직선으로 오른다. 벽에 붙었던 기체가 나오는 아웃개싱은 벽과 기체가 평형에 가까워지며 오르다 눕는다.</figcaption>
+</figure>
+<p>압력 상승률은 리크량으로 바로 바뀐다. 50 L 챔버에서 1분에 1 mTorr가 올랐다면 Q = V · dp/dt = 50 L × 10<sup>-3</sup> Torr / 60 s ≈ 8 × 10<sup>-4</sup> Torr·L/s다. PM 전후로 이 값을 비교하면 정비가 제대로 됐는지 숫자로 확인할 수 있다.</p>
+<p>공정 중 압력 값 자체는 제어기가 목표값에 붙잡아 두기 때문에 이상이 잘 안 드러난다. 대신 그 압력을 맞추느라 스로틀 밸브가 얼마나 더 열리는지가 먼저 변한다. 제어되는 값보다 제어하는 쪽 신호를 봐야 한다는 점이 이번 주에 가장 새로웠다.</p>
+
+<h2 id="s9">회고</h2>
+<p><b>어려웠던 점.</b> TMP를 대기압에서 바로 못 돌리는 이유가 처음엔 잘 와닿지 않았다. λ를 압력별로 계산해 보고 나서야, 대기압에서는 분자가 날개에 닿기 전에 다른 분자와 수없이 부딪혀 날개가 운동량을 실어 줄 수 없다는 게 이해됐다.</p>
+<p><b>다음 주 계획.</b> 이번 주에 들은 CCP와 ICP를 같은 방식으로 정리할 생각이다. 두 방식에서 이온 밀도와 이온 에너지를 각각 무엇이 정하는지, 그게 식각 속도와 선택비 데이터의 어느 항목으로 나타나는지 보겠다.</p>
 </div>
 <ul class="bl-tags" style="margin-top:48px"><li>#KDT</li><li>#렛유인</li><li>#렛유인KDT</li><li>#반도체취업</li><li>#이공계취업</li><li>#국비지원교육</li><li>#진공</li><li>#반도체설비</li></ul>
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>문턱전압은 어떤 공정이 정할까 | semi-hyo</title>
+<title>문턱전압은 어디서 오나 | semi-hyo</title>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -18,52 +18,146 @@
 <article class="post"><div class="post-wide">
 <header class="post-hero">
   <div class="post-crumb"><a href="../">회고</a><span aria-hidden="true">/</span><span>1단위기간 1주차</span></div>
-  <h1 class="post-title">[반도체 취업준비] 공정설비 9기 1주차 회고: 문턱전압은 어떤 공정이 정할까</h1>
+  <h1 class="post-title">[반도체 취업준비] 공정설비 9기 1주차 회고: 문턱전압은 어디서 오나</h1>
   <div class="post-author"><span class="post-avatar"><svg class="mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect class="die" style="--i:0" x="3" y="17" width="18" height="3.2" rx="0.8" fill="currentColor"/><rect class="die" style="--i:1" x="4" y="12.5" width="16" height="3.2" rx="0.8" fill="currentColor" opacity="0.82"/><rect class="die" style="--i:2" x="5" y="8" width="14" height="3.2" rx="0.8" fill="currentColor" opacity="0.64"/><rect class="die" style="--i:3" x="6" y="3.5" width="12" height="3.2" rx="0.8" fill="currentColor" opacity="0.46"/></svg></span><span class="post-author-text"><strong>semi-hyo</strong><span>렛유인 KDT 공정설비 9기 회고</span></span></div>
 </header>
 <div class="post-grid">
-<aside class="post-side"><time datetime="2026-11-22">2026년 11월 22일</time><span>5분 읽기</span><span>1단위기간 1주차 (11/16 ~ 11/22)</span><nav class="toc-side" aria-label="목차"><a href="#s1" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>1. 이번 주 진도</span></span></a><a href="#s2" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>2. 깊게 판 것: 문턱전압</span></span></a><a href="#s3" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>3. 회고</span></span></a></nav></aside>
+<aside class="post-side"><time datetime="2026-11-22">2026년 11월 22일</time><span>10분 읽기</span><span>1단위기간 1주차 (11/16 ~ 11/22)</span><nav class="toc-side" aria-label="목차"><a href="#s1" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>Back to Basics</span></span></a><a href="#s2" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>반전은 밴드가 2φ_F만큼 휘는 것</span></span></a><a href="#s3" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>게이트 전압은 세 군데에 나눠 쓰인다</span></span></a><a href="#s4" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>도핑을 바꿔 보면</span></span></a><a href="#s5" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>항마다 붙어 있는 공정</span></span></a><a href="#s6" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>얼마나 민감한가</span></span></a><a href="#s7" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>측정한 Vth는 방법마다 다르다</span></span></a><a href="#s8" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>0.1 nm가 Cpk를 바꾼다</span></span></a><a href="#s9" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>회고</span></span></a></nav></aside>
 <div class="post-body">
-<p class="post-lede">렛유인 KDT 반도체 공정/설비 데이터 분석 전문가 양성과정 첫 주였다. 배운 내용을 짧게 정리하고, 그중 문턱전압(Vth) 하나를 깊게 팠다. MOSFET에서 배운 식과 개론에서 배운 WAT, SPC가 Vth에서 만나기 때문이다.</p>
+<p class="post-lede">MOSFET의 문턱전압(Vth)을 밴드 그림에서 출발해 식 하나로 세우고, 그 식의 항마다 어떤 공정이 붙어 있는지, 측정한 Vth가 왜 방법마다 다르게 나오는지, 산화막 0.1 nm가 공정능력지수를 얼마나 깎는지까지 따라갔다.</p>
 <div class="prose">
-<h2 id="s1">1. 이번 주 진도</h2>
+<h2 id="s1">Back to Basics</h2>
+<p>1주차 소자 수업에서 Vth를 "채널이 생기는 게이트 전압"으로 배웠다. 그런데 공정 흐름표를 미리 훑어보다가 Vt implant라는 단계를 봤다. 전압 하나를 맞추려고 이온주입을 따로 한다는 게 잘 이해되지 않았다. 게이트 전압이 실리콘 안에서 실제로 무엇을 하는지부터 다시 따라가 봤다.</p>
+
 <table>
-  <tr><th>파트</th><th>다룬 내용</th></tr>
-  <tr><td>반도체 개론·시장 트렌드</td><td>팹리스·파운드리·OSAT·IDM, 공정설계·공정기술·설비기술의 역할, R&amp;D에서 양산 이관까지, TEG·WAT·EDS, APC·SPC·FDC·MES, 공정능력지수, EUV, HBM과 TSV, SiC·GaN 전력반도체, 차세대 메모리</td></tr>
+  <tr><th>1주차 진도</th><th>다룬 내용</th></tr>
+  <tr><td>반도체 개론·시장 트렌드</td><td>팹리스·파운드리·OSAT·IDM, 공정설계·공정기술·설비기술, R&amp;D에서 양산 이관까지, TEG·WAT·EDS, APC·SPC·FDC·MES, 공정능력지수, EUV, HBM과 TSV, SiC·GaN, 차세대 메모리</td></tr>
   <tr><td>반도체 소자 기초</td><td>실리콘 결정, 에너지 밴드, 상태밀도와 페르미-디랙 분포, 도핑과 페르미 준위, PN 다이오드, MOS 커패시터, MOSFET, 단채널 효과</td></tr>
 </table>
 
-<h2 id="s2">2. 깊게 판 것: 문턱전압</h2>
-
-<h3>Vth는 무엇인가</h3>
-<p>NMOS 게이트에 전압을 올리면 p형 기판 표면의 정공이 밀려나 공핍층이 생기고, 더 올리면 표면에 전자가 모여 반전층이 생긴다. 표면의 전자 농도가 기판 속 정공 농도와 같아지는 지점을 강반전이라 하고, 이때의 게이트 전압이 문턱전압이다. 밴드로 보면 표면 전위가 2φ<sub>F</sub>만큼 휘었을 때다.</p>
-
-<h3>식 하나로 보기</h3>
-<p>긴 채널 NMOS의 문턱전압은 세 항의 합이다.</p>
-<pre>Vth = V_FB + 2φ_F + √(2·ε_Si·q·N_A·2φ_F) / C_ox
-
-V_FB = φ_ms − Q_f / C_ox      (평탄대 전압)
-φ_F  = (kT/q)·ln(N_A / n_i)   (기판의 페르미 전위)
-C_ox = ε_ox / t_ox             (단위 면적당 산화막 정전용량)</pre>
-<table>
-  <tr><th>항</th><th>뜻</th></tr>
-  <tr><td>V_FB</td><td>게이트와 기판의 일함수 차이(φ_ms), 산화막 속 고정 전하(Q_f)를 상쇄하는 데 드는 전압</td></tr>
-  <tr><td>2φ_F</td><td>표면을 강반전까지 휘게 하는 데 드는 전위</td></tr>
-  <tr><td>√(…)/C_ox</td><td>공핍층 전하를 게이트가 붙잡는 데 드는 전압. 도핑이 높을수록, 산화막이 두꺼울수록 커진다</td></tr>
-</table>
-
-<h3>숫자를 넣어 보기</h3>
-<p>n+ 폴리실리콘 게이트, 산화막 2 nm, 상온(kT/q = 0.0259 V), n<sub>i</sub> = 10<sup>10</sup> cm<sup>-3</sup>, Q<sub>f</sub> = 0으로 두고 기판 도핑만 바꿔 봤다. n+ 폴리 게이트의 φ<sub>ms</sub>는 −(E<sub>g</sub>/2 + φ<sub>F</sub>)로 근사했다.</p>
-<table>
-  <tr><th>N_A (cm⁻³)</th><th>φ_ms</th><th>2φ_F</th><th>공핍 항</th><th>Vth</th></tr>
-  <tr><td>10¹⁷</td><td>−0.98 V</td><td>0.83 V</td><td>0.10 V</td><td><b>−0.05 V</b></td></tr>
-  <tr><td>10¹⁸</td><td>−1.04 V</td><td>0.95 V</td><td>0.33 V</td><td><b>0.24 V</b></td></tr>
-</table>
-<p>도핑이 10<sup>17</sup>이면 Vth가 0 V 아래로 내려가서, 게이트에 아무 전압을 안 걸어도 켜져 있는 트랜지스터가 된다. n+ 폴리 게이트의 일함수가 Vth를 −1 V 가까이 끌어내리기 때문이다. 이걸 메우려고 채널 영역에 붕소를 더 넣어 도핑을 올린다. 2주차 CMOS 공정 흐름에 나오는 Vt 조절용 이온주입이 이 일을 한다.</p>
-
-<h3>각 항을 움직이는 공정</h3>
+<h2 id="s2">반전은 밴드가 2φ_F만큼 휘는 것</h2>
+<p>p형 기판의 정공 농도는 도핑 농도 N<sub>A</sub>와 같다. 페르미-디랙 분포에서 나온 식으로 쓰면 이렇다.</p>
+<pre>p = n_i · exp( (E_i − E_F) / kT ) = N_A
+→ qφ_F = E_i − E_F = kT · ln(N_A / n_i)</pre>
+<p>φ<sub>F</sub>는 기판 속에서 페르미 준위가 진성 준위보다 얼마나 아래에 있는지다. N<sub>A</sub> = 10<sup>18</sup> cm<sup>-3</sup>이면 φ<sub>F</sub> = 0.0259 × ln(10<sup>8</sup>) = 0.48 V다.</p>
+<p>게이트에 양의 전압을 걸면 표면 근처 밴드가 아래로 휜다. 휜 크기를 표면 전위 ψ<sub>s</sub>라 한다. ψ<sub>s</sub> = φ<sub>F</sub>이면 표면에서 E<sub>F</sub>와 E<sub>i</sub>가 겹쳐 진성 상태가 되고, ψ<sub>s</sub> = 2φ<sub>F</sub>이면 E<sub>F</sub>가 E<sub>i</sub>보다 φ<sub>F</sub>만큼 위로 올라간다. 이때 표면의 전자 농도가 기판의 정공 농도 N<sub>A</sub>와 같아진다. 이 상태를 강반전이라 부르고, 여기에 필요한 게이트 전압을 Vth로 정의한다.</p>
 <figure class="fig">
-<svg viewBox="0 0 800 310" role="img" aria-label="NMOS 단면과 Vth를 정하는 공정 변수">
+<svg viewBox="0 0 640 295" style="width:min(640px,100%)" role="img" aria-label="문턱전압에서 NMOS의 밴드 그림. 산화막 옆 실리콘 표면에서 밴드가 아래로 휘어, 기판 속에서는 페르미 준위가 진성 준위보다 아래에 있지만 표면에서는 같은 만큼 위에 있다. 휜 크기가 2φF다.">
+<rect x="150" y="40" width="40" height="220" fill="var(--card)" stroke="currentColor" stroke-width="1.2"/>
+<text x="170.0" y="280.0" font-size="12" text-anchor="middle" fill="currentColor" >산화막</text>
+<path d="M60.0 40.0 L60.0 260.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="60.0" y="280.0" font-size="12" text-anchor="middle" fill="currentColor" >게이트</text>
+<path d="M190.0 170.0 L195.0 163.0 L200.0 156.2 L205.0 149.7 L210.0 143.5 L215.0 137.5 L220.0 131.7 L225.0 126.2 L230.0 121.0 L235.0 116.0 L240.0 111.3 L245.0 106.9 L250.0 102.7 L255.0 98.7 L260.0 95.0 L265.0 91.6 L270.0 88.4 L275.0 85.4 L280.0 82.8 L285.0 80.3 L290.0 78.2 L295.0 76.2 L300.0 74.6 L305.0 73.2 L310.0 72.0 L315.0 71.1 L320.0 70.5 L325.0 70.1 L330.0 70.0 L335.0 70.0 L340.0 70.0 L345.0 70.0 L350.0 70.0 L355.0 70.0 L360.0 70.0 L365.0 70.0 L370.0 70.0 L375.0 70.0 L380.0 70.0 L385.0 70.0 L390.0 70.0 L395.0 70.0 L400.0 70.0 L405.0 70.0 L410.0 70.0 L415.0 70.0 L420.0 70.0 L425.0 70.0 L430.0 70.0 L435.0 70.0 L440.0 70.0 L445.0 70.0 L450.0 70.0 L455.0 70.0 L460.0 70.0 L465.0 70.0 L470.0 70.0 L475.0 70.0 L480.0 70.0 L485.0 70.0 L490.0 70.0 L495.0 70.0 L500.0 70.0 L505.0 70.0 L510.0 70.0 L515.0 70.0 L520.0 70.0 L525.0 70.0 L530.0 70.0 L535.0 70.0 L540.0 70.0 L545.0 70.0 L550.0 70.0 L555.0 70.0 L560.0 70.0 L565.0 70.0 L570.0 70.0 L575.0 70.0 L580.0 70.0 L585.0 70.0 L590.0 70.0 L595.0 70.0 L600.0 70.0" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="605.0" y="74.0" font-size="12" text-anchor="start" fill="currentColor" >E<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+<path d="M190.0 250.0 L195.0 243.0 L200.0 236.2 L205.0 229.7 L210.0 223.5 L215.0 217.5 L220.0 211.7 L225.0 206.2 L230.0 201.0 L235.0 196.0 L240.0 191.3 L245.0 186.9 L250.0 182.7 L255.0 178.7 L260.0 175.0 L265.0 171.6 L270.0 168.4 L275.0 165.4 L280.0 162.8 L285.0 160.3 L290.0 158.2 L295.0 156.2 L300.0 154.6 L305.0 153.2 L310.0 152.0 L315.0 151.1 L320.0 150.5 L325.0 150.1 L330.0 150.0 L335.0 150.0 L340.0 150.0 L345.0 150.0 L350.0 150.0 L355.0 150.0 L360.0 150.0 L365.0 150.0 L370.0 150.0 L375.0 150.0 L380.0 150.0 L385.0 150.0 L390.0 150.0 L395.0 150.0 L400.0 150.0 L405.0 150.0 L410.0 150.0 L415.0 150.0 L420.0 150.0 L425.0 150.0 L430.0 150.0 L435.0 150.0 L440.0 150.0 L445.0 150.0 L450.0 150.0 L455.0 150.0 L460.0 150.0 L465.0 150.0 L470.0 150.0 L475.0 150.0 L480.0 150.0 L485.0 150.0 L490.0 150.0 L495.0 150.0 L500.0 150.0 L505.0 150.0 L510.0 150.0 L515.0 150.0 L520.0 150.0 L525.0 150.0 L530.0 150.0 L535.0 150.0 L540.0 150.0 L545.0 150.0 L550.0 150.0 L555.0 150.0 L560.0 150.0 L565.0 150.0 L570.0 150.0 L575.0 150.0 L580.0 150.0 L585.0 150.0 L590.0 150.0 L595.0 150.0 L600.0 150.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="605.0" y="154.0" font-size="12" text-anchor="start" fill="currentColor" >E<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+<path d="M190.0 330.0 L195.0 323.0 L200.0 316.2 L205.0 309.7 L210.0 303.5 L215.0 297.5 L220.0 291.7 L225.0 286.2 L230.0 281.0 L235.0 276.0 L240.0 271.3 L245.0 266.9 L250.0 262.7 L255.0 258.7 L260.0 255.0 L265.0 251.6 L270.0 248.4 L275.0 245.4 L280.0 242.8 L285.0 240.3 L290.0 238.2 L295.0 236.2 L300.0 234.6 L305.0 233.2 L310.0 232.0 L315.0 231.1 L320.0 230.5 L325.0 230.1 L330.0 230.0 L335.0 230.0 L340.0 230.0 L345.0 230.0 L350.0 230.0 L355.0 230.0 L360.0 230.0 L365.0 230.0 L370.0 230.0 L375.0 230.0 L380.0 230.0 L385.0 230.0 L390.0 230.0 L395.0 230.0 L400.0 230.0 L405.0 230.0 L410.0 230.0 L415.0 230.0 L420.0 230.0 L425.0 230.0 L430.0 230.0 L435.0 230.0 L440.0 230.0 L445.0 230.0 L450.0 230.0 L455.0 230.0 L460.0 230.0 L465.0 230.0 L470.0 230.0 L475.0 230.0 L480.0 230.0 L485.0 230.0 L490.0 230.0 L495.0 230.0 L500.0 230.0 L505.0 230.0 L510.0 230.0 L515.0 230.0 L520.0 230.0 L525.0 230.0 L530.0 230.0 L535.0 230.0 L540.0 230.0 L545.0 230.0 L550.0 230.0 L555.0 230.0 L560.0 230.0 L565.0 230.0 L570.0 230.0 L575.0 230.0 L580.0 230.0 L585.0 230.0 L590.0 230.0 L595.0 230.0 L600.0 230.0" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="605.0" y="234.0" font-size="12" text-anchor="start" fill="currentColor" >E<tspan baseline-shift="sub" font-size="9">V</tspan></text>
+<path d="M190.0 200.0 L600.0 200.0" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="605.0" y="204.0" font-size="12" text-anchor="start" fill="var(--accent)" >E<tspan baseline-shift="sub" font-size="9">F</tspan></text>
+<path d="M330.0 40.0 L330.0 262.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/>
+<text x="330.0" y="32.0" font-size="11" text-anchor="middle" fill="currentColor" >공핍층 끝 (W ≈ 35 nm)</text>
+<path d="M560.0 150.0 L560.0 200.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="552.0" y="180.0" font-size="12" text-anchor="end" fill="currentColor" >qφ<tspan baseline-shift="sub" font-size="9">F</tspan></text>
+<path d="M205.0 150.0 L205.0 250.0" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+<text x="212.0" y="140.0" font-size="12" text-anchor="start" fill="var(--accent)" >qψ<tspan baseline-shift="sub" font-size="9">s</tspan> = 2qφ<tspan baseline-shift="sub" font-size="9">F</tspan></text>
+<text x="250.0" y="232.0" font-size="11" text-anchor="start" fill="currentColor" >표면: E<tspan baseline-shift="sub" font-size="8">F</tspan>가 E<tspan baseline-shift="sub" font-size="8">i</tspan>보다 qφ<tspan baseline-shift="sub" font-size="8">F</tspan> 위</text>
+<text x="400.0" y="120.0" font-size="11" text-anchor="start" fill="currentColor" >p형 기판 속: E<tspan baseline-shift="sub" font-size="8">F</tspan>가 E<tspan baseline-shift="sub" font-size="8">i</tspan>보다 qφ<tspan baseline-shift="sub" font-size="8">F</tspan> 아래</text>
+</svg>
+<figcaption>문턱전압에서의 NMOS 밴드 그림. 기판 속(오른쪽)에서는 E<sub>F</sub>가 E<sub>i</sub>보다 qφ<sub>F</sub> 아래에 있고, 표면(왼쪽)에서는 밴드가 2qφ<sub>F</sub> 휘어 E<sub>F</sub>가 E<sub>i</sub>보다 qφ<sub>F</sub> 위에 있다. 위아래 대칭이라 표면 전자 농도가 기판 정공 농도와 같다. 휜 구간이 공핍층이고, 이 조건에서 폭은 약 35 nm다.</figcaption>
+</figure>
+
+<p>반전 기준을 "전자가 조금 생길 때" 대신 "기판 정공 농도만큼 생길 때"로 잡는 데는 이유가 있다. 그 지점을 넘으면 표면 전자 농도가 ψ<sub>s</sub>에 대해 지수적으로 늘어서, 게이트 전압을 더 올려도 ψ<sub>s</sub>는 거의 2φ<sub>F</sub>에 묶이고 늘어난 전압은 전자를 쌓는 데 쓰인다. 기준점을 잡기 좋은 꺾이는 자리다.</p>
+
+<h2 id="s3">게이트 전압은 세 군데에 나눠 쓰인다</h2>
+<p>게이트에서 기판까지 전압을 따라가면 세 몫으로 나뉜다.</p>
+<pre>V_G = V_FB + ψ_s + V_ox</pre>
+<ul>
+  <li><b>V<sub>FB</sub></b>(평탄대 전압): 게이트와 기판은 페르미 준위 위치가 달라서, 전압을 안 걸어도 밴드가 이미 휘어 있다. 이걸 평평하게 펴는 데 드는 전압이다. 일함수 차이 φ<sub>ms</sub>와 산화막 속 고정 전하 Q<sub>f</sub>가 정한다. V<sub>FB</sub> = φ<sub>ms</sub> − Q<sub>f</sub>/C<sub>ox</sub>.</li>
+  <li><b>ψ<sub>s</sub></b>: 실리콘 밴드를 휘는 데 드는 전압. 문턱에서는 2φ<sub>F</sub>.</li>
+  <li><b>V<sub>ox</sub></b>: 산화막에 걸리는 전압. 게이트에 쌓인 양전하는 실리콘 쪽 음전하와 짝을 이루고, 산화막은 그 사이의 커패시터다. 그래서 V<sub>ox</sub> = Q<sub>d</sub>/C<sub>ox</sub>다.</li>
+</ul>
+<p>문턱 직전에는 실리콘 쪽 음전하가 거의 전부 공핍층의 이온화된 억셉터다. 포아송 방정식을 공핍층에 대해 두 번 적분하면 폭과 전하가 나온다.</p>
+<pre>W   = √( 2 ε_Si · 2φ_F / (q N_A) )
+Q_d = q N_A W = √( 2 ε_Si q N_A · 2φ_F )</pre>
+<p>세 몫을 합치면 교과서의 문턱전압 식이 된다.</p>
+<pre>V_th = φ_ms − Q_f/C_ox + 2φ_F + √(2 ε_Si q N_A · 2φ_F) / C_ox      (C_ox = ε_ox / t_ox)</pre>
+<p>N<sub>A</sub> = 10<sup>18</sup> cm<sup>-3</sup>, t<sub>ox</sub> = 2 nm, n+ 폴리 게이트, Q<sub>f</sub> = 0으로 넣으면 W = 35 nm, Q<sub>d</sub> = 5.6 × 10<sup>-7</sup> C/cm<sup>2</sup>이다. n+ 폴리의 페르미 준위는 전도대 근처라 φ<sub>ms</sub> ≈ −(E<sub>g</sub>/2 + φ<sub>F</sub>) = −1.04 V다.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 262" style="width:min(640px,100%)" role="img" aria-label="게이트 전압이 쓰이는 곳. 평탄대 전압 -1.04 V에서 출발해 2φF 0.95 V, 공핍 전하 항 0.33 V를 더하면 Vth 0.24 V가 된다.">
+<path d="M355.0 24.0 L355.0 220.0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/>
+<text x="355.0" y="18.0" font-size="11" text-anchor="middle" fill="currentColor" >0 V</text>
+<path d="M150.8 216.0 L150.8 220.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="150.8" y="234.0" font-size="11" text-anchor="middle" fill="currentColor" >−1</text>
+<path d="M252.9 216.0 L252.9 220.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="252.9" y="234.0" font-size="11" text-anchor="middle" fill="currentColor" >−0.5</text>
+<path d="M457.1 216.0 L457.1 220.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="457.1" y="234.0" font-size="11" text-anchor="middle" fill="currentColor" >0.5</text>
+<path d="M559.2 216.0 L559.2 220.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="559.2" y="234.0" font-size="11" text-anchor="middle" fill="currentColor" >1</text>
+<path d="M110.0 216.0 L600.0 216.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="600.0" y="252.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">게이트 전압 (V)</text>
+<text x="100.0" y="59.0" font-size="12" text-anchor="end" fill="currentColor" >V<tspan baseline-shift="sub" font-size="8">FB</tspan></text>
+<rect x="143.4" y="40" width="211.6" height="30" rx="3" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/><text x="249.2" y="59.0" font-size="11" text-anchor="middle" fill="currentColor" >φ<tspan baseline-shift="sub" font-size="8">ms</tspan> = -1.04 V</text>
+<text x="100.0" y="109.0" font-size="12" text-anchor="end" fill="currentColor" >2φ<tspan baseline-shift="sub" font-size="8">F</tspan></text>
+<rect x="143.4" y="90" width="194.4" height="30" rx="3" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/><text x="240.7" y="109.0" font-size="11" text-anchor="middle" fill="currentColor" >+0.95 V</text>
+<text x="100.0" y="159.0" font-size="12" text-anchor="end" fill="currentColor" >Q<tspan baseline-shift="sub" font-size="8">d</tspan>/C<tspan baseline-shift="sub" font-size="8">ox</tspan></text>
+<rect x="337.9" y="140" width="66.5" height="30" rx="3" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)"/><text x="371.1" y="159.0" font-size="11" text-anchor="middle" fill="currentColor" >+0.33</text>
+<path d="M404.4 40.0 L404.4 200.0" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="410.4" y="196.0" font-size="13" text-anchor="start" fill="var(--accent)" font-weight="600">V<tspan baseline-shift="sub" font-size="8">th</tspan> = 0.24 V</text>
+</svg>
+<figcaption>게이트 전압의 쓰임을 막대로 쌓았다. 일함수 차이가 −1.04 V를 미리 깔아 두고, 밴드를 휘는 데 0.95 V, 공핍 전하를 붙잡는 데 0.33 V가 든다. 합이 0.24 V다.</figcaption>
+</figure>
+
+<p>막대를 보면 Vth는 큰 음수 하나와 큰 양수 둘이 거의 상쇄되고 남은 값이다. 1 V 단위의 항들이 빠지고 남는 수백 mV라서, 항 하나가 조금만 움직여도 Vth는 비율로 크게 움직인다.</p>
+
+<h2 id="s4">도핑을 바꿔 보면</h2>
+<figure class="fig">
+<svg viewBox="0 0 640 282" style="width:min(640px,100%)" role="img" aria-label="기판 도핑에 따른 문턱전압. 도핑이 낮으면 n+ 폴리 게이트의 일함수 때문에 Vth가 0 아래로 내려가고, 도핑을 올리면 오른다. 산화막이 두꺼울수록 기울기가 가파르다.">
+<path d="M80.0 30.0 L80.0 240.0 L600.0 240.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M80.0 240.0 L80.0 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="80.0" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >10¹⁶</text>
+<path d="M253.3 240.0 L253.3 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="253.3" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >10¹⁷</text>
+<path d="M426.7 240.0 L426.7 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="426.7" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >10¹⁸</text>
+<path d="M600.0 240.0 L600.0 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="600.0" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >10¹⁹</text>
+<path d="M76.0 226.9 L80.0 226.9" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="230.9" font-size="11" text-anchor="end" fill="currentColor" >−0.5</text>
+<path d="M76.0 161.2 L80.0 161.2" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="165.2" font-size="11" text-anchor="end" fill="currentColor" >0</text>
+<path d="M76.0 95.6 L80.0 95.6" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="99.6" font-size="11" text-anchor="end" fill="currentColor" >0.5</text>
+<path d="M76.0 30.0 L80.0 30.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="72.0" y="34.0" font-size="11" text-anchor="end" fill="currentColor" >1.0</text>
+<text x="600.0" y="276.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">기판 도핑 N<tspan baseline-shift="sub" font-size="8">A</tspan> (cm⁻³, 로그) →</text>
+<text x="84.0" y="22.0" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">V<tspan baseline-shift="sub" font-size="8">th</tspan> (V)</text>
+<path d="M80.0 161.2 L600.0 161.2" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>
+<path d="M80.0 185.1 L88.7 184.5 L97.3 184.0 L106.0 183.4 L114.7 182.8 L123.3 182.1 L132.0 181.5 L140.7 180.9 L149.3 180.2 L158.0 179.5 L166.7 178.8 L175.3 178.1 L184.0 177.4 L192.7 176.6 L201.3 175.8 L210.0 175.0 L218.7 174.2 L227.3 173.3 L236.0 172.5 L244.7 171.5 L253.3 170.6 L262.0 169.6 L270.7 168.6 L279.3 167.5 L288.0 166.4 L296.7 165.2 L305.3 164.0 L314.0 162.8 L322.7 161.5 L331.3 160.1 L340.0 158.7 L348.7 157.2 L357.3 155.7 L366.0 154.0 L374.7 152.3 L383.3 150.5 L392.0 148.7 L400.7 146.7 L409.3 144.6 L418.0 142.5 L426.7 140.2 L435.3 137.8 L444.0 135.3 L452.7 132.6 L461.3 129.8 L470.0 126.9 L478.7 123.8 L487.3 120.5 L496.0 117.1 L504.7 113.4 L513.3 109.6 L522.0 105.5 L530.7 101.3 L539.3 96.7 L548.0 91.9 L556.7 86.9 L565.3 81.6 L574.0 75.9 L582.7 69.9 L591.3 63.6 L600.0 56.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M100.0 44.0 L130.0 44.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="136.0" y="48.0" font-size="11" text-anchor="start" fill="currentColor" >t<tspan baseline-shift="sub" font-size="8">ox</tspan> = 1.5 nm</text>
+<path d="M80.0 184.2 L88.7 183.5 L97.3 182.9 L106.0 182.3 L114.7 181.6 L123.3 180.9 L132.0 180.2 L140.7 179.4 L149.3 178.7 L158.0 177.9 L166.7 177.1 L175.3 176.3 L184.0 175.4 L192.7 174.6 L201.3 173.7 L210.0 172.7 L218.7 171.7 L227.3 170.7 L236.0 169.7 L244.7 168.6 L253.3 167.4 L262.0 166.2 L270.7 165.0 L279.3 163.7 L288.0 162.4 L296.7 161.0 L305.3 159.5 L314.0 157.9 L322.7 156.3 L331.3 154.7 L340.0 152.9 L348.7 151.0 L357.3 149.1 L366.0 147.1 L374.7 144.9 L383.3 142.7 L392.0 140.3 L400.7 137.8 L409.3 135.2 L418.0 132.4 L426.7 129.5 L435.3 126.4 L444.0 123.2 L452.7 119.8 L461.3 116.2 L470.0 112.4 L478.7 108.4 L487.3 104.2 L496.0 99.7 L504.7 95.0 L513.3 90.0 L522.0 84.7 L530.7 79.1 L539.3 73.2 L548.0 67.0 L556.7 60.4 L565.3 53.4 L574.0 46.0 L582.7 38.2" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M100.0 62.0 L130.0 62.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="136.0" y="66.0" font-size="11" text-anchor="start" fill="var(--accent)" >t<tspan baseline-shift="sub" font-size="8">ox</tspan> = 2 nm</text>
+<path d="M80.0 182.3 L88.7 181.6 L97.3 180.8 L106.0 180.0 L114.7 179.2 L123.3 178.4 L132.0 177.5 L140.7 176.6 L149.3 175.7 L158.0 174.7 L166.7 173.7 L175.3 172.7 L184.0 171.6 L192.7 170.4 L201.3 169.3 L210.0 168.1 L218.7 166.8 L227.3 165.5 L236.0 164.1 L244.7 162.6 L253.3 161.1 L262.0 159.5 L270.7 157.9 L279.3 156.1 L288.0 154.3 L296.7 152.4 L305.3 150.4 L314.0 148.3 L322.7 146.0 L331.3 143.7 L340.0 141.3 L348.7 138.7 L357.3 136.0 L366.0 133.1 L374.7 130.1 L383.3 126.9 L392.0 123.5 L400.7 120.0 L409.3 116.3 L418.0 112.3 L426.7 108.1 L435.3 103.7 L444.0 99.1 L452.7 94.2 L461.3 89.0 L470.0 83.5 L478.7 77.7 L487.3 71.5 L496.0 65.0 L504.7 58.1 L513.3 50.8 L522.0 43.1 L530.7 34.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M100.0 80.0 L130.0 80.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="136.0" y="84.0" font-size="11" text-anchor="start" fill="currentColor" >t<tspan baseline-shift="sub" font-size="8">ox</tspan> = 3 nm</text>
+<circle cx="253.3" cy="167.4" r="4" fill="var(--accent)"/>
+<text x="261.3" y="183.4" font-size="11" text-anchor="start" fill="var(--accent)" >-0.05 V</text>
+<circle cx="426.7" cy="129.5" r="4" fill="var(--accent)"/>
+<text x="434.7" y="145.5" font-size="11" text-anchor="start" fill="var(--accent)" >+0.24 V</text>
+<text x="99.8" y="220.3" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">n+ 폴리 게이트, Q<tspan baseline-shift="sub" font-size="8">f</tspan> = 0</text>
+</svg>
+<figcaption>기판 도핑에 따른 Vth를 산화막 두께별로 계산했다. 빨간 선이 2 nm. 도핑 10¹⁷에서는 −0.05 V라 게이트 전압 0에서도 켜져 있는 소자가 되고, 10¹⁸에서는 0.24 V다. 산화막이 두꺼우면 공핍 전하 항이 커져 기울기가 가팔라진다.</figcaption>
+</figure>
+
+<p>그래프에서 Back to Basics의 질문이 풀린다. n+ 폴리 게이트를 쓰면 φ<sub>ms</sub>가 −1 V 가까이 깔리기 때문에, 도핑이 낮으면 Vth가 0 V 아래로 내려간다. 게이트에 전압을 안 줘도 전류가 흐르는 NMOS는 로직에 쓸 수 없다. 그래서 채널 표면에만 붕소를 더 넣어 N<sub>A</sub>를 올리고 Vth를 원하는 자리로 끌어올린다. 이게 Vt implant다. 웰 전체 도핑을 올리면 접합 정전용량과 누설이 같이 커지니, 표면 얇은 층만 따로 맞춘다.</p>
+<p>PMOS는 부호가 모두 반대다. n+ 폴리를 PMOS에 그대로 쓰면 Vth가 너무 큰 음수가 되기 때문에 PMOS에는 p+ 폴리를 쓴다(dual poly). HKMG 공정에서는 일함수가 다른 금속을 NMOS와 PMOS에 따로 쓴다. 게이트 재료 선택도 Vth를 맞추는 손잡이다.</p>
+
+<h2 id="s5">항마다 붙어 있는 공정</h2>
+<figure class="fig">
+<svg viewBox="0 0 800 310" style="width:min(800px,100%)" role="img" aria-label="NMOS 단면과 Vth를 정하는 공정 변수">
   <g fill="none" stroke="currentColor" stroke-width="1.5">
     <rect x="40" y="150" width="560" height="120"/>
     <rect x="70" y="150" width="140" height="40" stroke-dasharray="4 3"/>
@@ -84,37 +178,101 @@ C_ox = ε_ox / t_ox             (단위 면적당 산화막 정전용량)</pre>
     <path d="M300 162 V292 H320" stroke="var(--accent)" fill="none"/><text x="326" y="297">③ 채널 도핑 N_A: 웰·Vt 이온주입</text>
   </g>
 </svg>
-<figcaption>Vth 식의 세 변수가 단면의 어디에 있는지, 어느 공정이 정하는지.</figcaption>
+<figcaption>Vth 식의 변수가 단면 어디에 있고 어느 공정이 정하는지.</figcaption>
 </figure>
 <table>
-  <tr><th>변수</th><th>정하는 공정</th><th>방향</th></tr>
-  <tr><td>채널 도핑 N_A</td><td>웰 형성, Vt 조절 이온주입(도즈와 에너지)</td><td>도즈를 올리면 Vth가 오른다</td></tr>
-  <tr><td>산화막 두께 t_ox</td><td>게이트 산화(퍼니스, 요즘은 고유전율 막을 ALD로)</td><td>두꺼워지면 C_ox가 줄어 Vth가 오른다</td></tr>
-  <tr><td>고정 전하 Q_f</td><td>산화 조건, 산화 후 열처리</td><td>양전하가 늘면 NMOS Vth가 내려간다</td></tr>
-  <tr><td>게이트 일함수 φ_ms</td><td>폴리 도핑(n+/p+), HKMG에서는 일함수 금속 선택</td><td>NMOS와 PMOS에 서로 다른 게이트를 쓰는 이유</td></tr>
-  <tr><td>채널 길이</td><td>포토, 게이트 식각의 CD</td><td>짧아지면 Vth가 떨어진다(roll-off). 할로 주입으로 보정</td></tr>
+  <tr><th>변수</th><th>정하는 공정</th><th>Vth에 주는 영향 (NMOS)</th></tr>
+  <tr><td>채널 도핑 N_A</td><td>웰 주입, Vt 주입의 도즈와 에너지, 이후 열처리로 퍼지는 정도</td><td>올리면 Vth 상승</td></tr>
+  <tr><td>산화막 두께 t_ox</td><td>게이트 산화(퍼니스, 요즘은 고유전율 막 ALD)</td><td>두꺼우면 C_ox가 작아져 Vth 상승</td></tr>
+  <tr><td>고정 전하 Q_f</td><td>산화 조건, 산화 후 어닐</td><td>양전하가 늘면 Vth 하강</td></tr>
+  <tr><td>게이트 일함수</td><td>폴리 도핑(n+/p+), 일함수 금속 증착</td><td>NMOS와 PMOS가 다른 게이트를 쓰는 이유</td></tr>
+  <tr><td>채널 길이 L</td><td>포토와 게이트 식각의 CD</td><td>짧으면 소스·드레인 공핍층이 채널 전하를 나눠 가져 Vth 하강(roll-off). 할로 주입으로 보정</td></tr>
 </table>
 
-<h3>얼마나 민감한가</h3>
-<p>N<sub>A</sub> = 10<sup>18</sup>, t<sub>ox</sub> = 2 nm(Vth = 0.24 V)를 기준으로 한 변수씩 흔들어 봤다.</p>
-<table>
-  <tr><th>변화</th><th>Vth 변화</th></tr>
-  <tr><td>t_ox 2.0 → 2.1 nm (+5%)</td><td>+16 mV</td></tr>
-  <tr><td>N_A +10% (이온주입 도즈 +10%)</td><td>+19 mV</td></tr>
-  <tr><td>t_ox 2 → 3 nm</td><td>+163 mV</td></tr>
-</table>
-<p>산화막이 원자층 하나 남짓인 0.1 nm만 두꺼워져도 Vth가 16 mV 움직인다. 막 두께 산포를 옹스트롬 단위로 관리하는 이유가 여기서 바로 보인다.</p>
+<h2 id="s6">얼마나 민감한가</h2>
+<p>식을 t<sub>ox</sub>로 미분하면 감도가 깔끔하게 나온다. Q<sub>d</sub>/C<sub>ox</sub> = Q<sub>d</sub> · t<sub>ox</sub> / ε<sub>ox</sub>이므로</p>
+<pre>∂V_th / ∂t_ox = Q_d / ε_ox = 5.6×10⁻⁷ / 3.45×10⁻¹³ ≈ 1.6×10⁶ V/cm = 0.16 V/nm</pre>
+<p>산화막이 0.1 nm, 원자층 하나에도 못 미치는 두께만 두꺼워져도 Vth가 16 mV 오른다. 같은 식으로 N<sub>A</sub>를 10% 올리면 φ<sub>F</sub>와 Q<sub>d</sub>가 함께 커져 약 19 mV 오른다. 이온주입기의 도즈가 몇 % 흔들리는 것과 산화막이 옹스트롬 단위로 흔들리는 것이 Vth에서는 같은 크기의 문제가 된다.</p>
 
-<h3>데이터로 이어지는 지점</h3>
-<p>Vth는 웨이퍼 스크라이브 라인의 TEG 트랜지스터를 WAT에서 측정해 얻는다. 측정법에 따라 값이 조금씩 다르다. 정해진 드레인 전류가 흐르는 게이트 전압으로 잡기도 하고(정전류법), I<sub>D</sub>-V<sub>G</sub> 곡선의 기울기가 가장 큰 점에서 접선을 그어 V<sub>G</sub> 축과 만나는 점으로 잡기도 한다.</p>
-<p>이 값을 SPC 차트에 올려 관리하고, 규격 대비 여유는 공정능력지수로 본다.</p>
+<h2 id="s7">측정한 Vth는 방법마다 다르다</h2>
+<p>지금까지는 식 속의 Vth였다. 팹에서 쓰는 Vth는 스크라이브 라인 TEG 트랜지스터를 WAT에서 측정해 뽑는다. 낮은 드레인 전압(예: 50 mV)에서 V<sub>G</sub>를 쓸며 I<sub>D</sub>를 재고, 곡선에서 한 점을 고른다. 고르는 방법이 여러 가지다.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 282" style="width:min(640px,100%)" role="img" aria-label="같은 트랜지스터에서 Vth를 뽑는 두 방법. 왼쪽은 선형 눈금 ID-VG 곡선에서 gm이 최대인 점의 접선을 외삽해 0.23 V, 오른쪽은 로그 눈금에서 정해진 전류가 흐르는 게이트 전압 0.19 V.">
+<path d="M70.0 30.0 L70.0 240.0 L330.0 240.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M70.0 240.0 L70.0 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="70.0" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >0</text>
+<path d="M156.7 240.0 L156.7 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="156.7" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >0.4</text>
+<path d="M243.3 240.0 L243.3 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="243.3" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >0.8</text>
+<path d="M330.0 240.0 L330.0 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="330.0" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >1.2</text>
+<text x="330.0" y="276.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">V<tspan baseline-shift="sub" font-size="8">G</tspan> (V) →</text>
+<text x="74.0" y="22.0" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">I<tspan baseline-shift="sub" font-size="8">D</tspan> (선형 눈금)</text>
+<path d="M70.0 240.0 L71.1 240.0 L72.2 240.0 L73.2 240.0 L74.3 240.0 L75.4 240.0 L76.5 240.0 L77.6 240.0 L78.7 240.0 L79.8 240.0 L80.8 240.0 L81.9 240.0 L83.0 239.9 L84.1 239.9 L85.2 239.9 L86.2 239.9 L87.3 239.9 L88.4 239.9 L89.5 239.9 L90.6 239.9 L91.7 239.8 L92.8 239.8 L93.8 239.8 L94.9 239.7 L96.0 239.7 L97.1 239.6 L98.2 239.6 L99.2 239.5 L100.3 239.5 L101.4 239.4 L102.5 239.3 L103.6 239.2 L104.7 239.0 L105.8 238.9 L106.8 238.7 L107.9 238.5 L109.0 238.3 L110.1 238.0 L111.2 237.8 L112.2 237.4 L113.3 237.1 L114.4 236.7 L115.5 236.2 L116.6 235.7 L117.7 235.2 L118.8 234.5 L119.8 233.9 L120.9 233.1 L122.0 232.4 L123.1 231.5 L124.2 230.6 L125.2 229.7 L126.3 228.7 L127.4 227.7 L128.5 226.6 L129.6 225.5 L130.7 224.3 L131.8 223.1 L132.8 221.9 L133.9 220.6 L135.0 219.3 L136.1 218.0 L137.2 216.7 L138.2 215.4 L139.3 214.0 L140.4 212.6 L141.5 211.3 L142.6 209.9 L143.7 208.5 L144.8 207.1 L145.8 205.7 L146.9 204.3 L148.0 203.0 L149.1 201.6 L150.2 200.2 L151.2 198.8 L152.3 197.4 L153.4 196.1 L154.5 194.7 L155.6 193.3 L156.7 192.0 L157.8 190.6 L158.8 189.3 L159.9 187.9 L161.0 186.6 L162.1 185.3 L163.2 184.0 L164.2 182.7 L165.3 181.3 L166.4 180.0 L167.5 178.7 L168.6 177.5 L169.7 176.2 L170.8 174.9 L171.8 173.6 L172.9 172.4 L174.0 171.1 L175.1 169.9 L176.2 168.6 L177.2 167.4 L178.3 166.1 L179.4 164.9 L180.5 163.7 L181.6 162.5 L182.7 161.3 L183.8 160.1 L184.8 158.9 L185.9 157.7 L187.0 156.5 L188.1 155.3 L189.2 154.2 L190.2 153.0 L191.3 151.9 L192.4 150.7 L193.5 149.6 L194.6 148.4 L195.7 147.3 L196.8 146.2 L197.8 145.0 L198.9 143.9 L200.0 142.8 L201.1 141.7 L202.2 140.6 L203.3 139.5 L204.3 138.4 L205.4 137.3 L206.5 136.2 L207.6 135.2 L208.7 134.1 L209.8 133.0 L210.8 132.0 L211.9 130.9 L213.0 129.9 L214.1 128.8 L215.2 127.8 L216.3 126.7 L217.3 125.7 L218.4 124.7 L219.5 123.7 L220.6 122.6 L221.7 121.6 L222.8 120.6 L223.8 119.6 L224.9 118.6 L226.0 117.6 L227.1 116.7 L228.2 115.7 L229.2 114.7 L230.3 113.7 L231.4 112.7 L232.5 111.8 L233.6 110.8 L234.7 109.9 L235.8 108.9 L236.8 108.0 L237.9 107.0 L239.0 106.1 L240.1 105.2 L241.2 104.2 L242.3 103.3 L243.3 102.4 L244.4 101.5 L245.5 100.5 L246.6 99.6 L247.7 98.7 L248.8 97.8 L249.8 96.9 L250.9 96.0 L252.0 95.1 L253.1 94.3 L254.2 93.4 L255.2 92.5 L256.3 91.6 L257.4 90.8 L258.5 89.9 L259.6 89.0 L260.7 88.2 L261.8 87.3 L262.8 86.5 L263.9 85.6 L265.0 84.8 L266.1 83.9 L267.2 83.1 L268.2 82.3 L269.3 81.4 L270.4 80.6 L271.5 79.8 L272.6 79.0 L273.7 78.1 L274.8 77.3 L275.8 76.5 L276.9 75.7 L278.0 74.9 L279.1 74.1 L280.2 73.3 L281.2 72.5 L282.3 71.7 L283.4 71.0 L284.5 70.2 L285.6 69.4 L286.7 68.6 L287.8 67.8 L288.8 67.1 L289.9 66.3 L291.0 65.5 L292.1 64.8 L293.2 64.0 L294.2 63.3 L295.3 62.5 L296.4 61.8 L297.5 61.0 L298.6 60.3 L299.7 59.5 L300.8 58.8 L301.8 58.1 L302.9 57.3 L304.0 56.6 L305.1 55.9 L306.2 55.2 L307.2 54.5 L308.3 53.7 L309.4 53.0 L310.5 52.3 L311.6 51.6 L312.7 50.9 L313.8 50.2 L314.8 49.5 L315.9 48.8 L317.0 48.1 L318.1 47.4 L319.2 46.7 L320.2 46.1 L321.3 45.4 L322.4 44.7 L323.5 44.0 L324.6 43.3 L325.7 42.7 L326.8 42.0 L327.8 41.3 L328.9 40.7 L330.0 40.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M119.1 240.0 L330.0 -30.1" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="145.8" cy="205.7" r="4" fill="var(--accent)"/>
+<text x="153.8" y="219.7" font-size="11" text-anchor="start" fill="var(--accent)" >g<tspan baseline-shift="sub" font-size="8">m</tspan> 최대점</text>
+<text x="115.1" y="212.0" font-size="11" text-anchor="end" fill="var(--accent)" >외삽 0.23 V ↓</text>
+<path d="M400.0 30.0 L400.0 240.0 L620.0 240.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M400.0 240.0 L400.0 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="400.0" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >0</text>
+<path d="M473.3 240.0 L473.3 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="473.3" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >0.4</text>
+<path d="M546.7 240.0 L546.7 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="546.7" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >0.8</text>
+<path d="M620.0 240.0 L620.0 244.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="620.0" y="258.0" font-size="11" text-anchor="middle" fill="currentColor" >1.2</text>
+<text x="620.0" y="276.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">V<tspan baseline-shift="sub" font-size="8">G</tspan> (V) →</text>
+<text x="404.0" y="22.0" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">I<tspan baseline-shift="sub" font-size="8">D</tspan> (로그 눈금)</text>
+<path d="M400.0 185.3 L400.9 183.2 L401.8 181.0 L402.8 178.9 L403.7 176.7 L404.6 174.6 L405.5 172.4 L406.4 170.3 L407.3 168.1 L408.2 166.0 L409.2 163.8 L410.1 161.7 L411.0 159.5 L411.9 157.4 L412.8 155.2 L413.8 153.1 L414.7 150.9 L415.6 148.8 L416.5 146.7 L417.4 144.5 L418.3 142.4 L419.2 140.2 L420.2 138.1 L421.1 136.0 L422.0 133.9 L422.9 131.7 L423.8 129.6 L424.8 127.5 L425.7 125.4 L426.6 123.3 L427.5 121.2 L428.4 119.1 L429.3 117.1 L430.2 115.0 L431.2 113.0 L432.1 111.0 L433.0 108.9 L433.9 107.0 L434.8 105.0 L435.8 103.1 L436.7 101.2 L437.6 99.3 L438.5 97.4 L439.4 95.6 L440.3 93.9 L441.2 92.2 L442.2 90.5 L443.1 88.9 L444.0 87.3 L444.9 85.8 L445.8 84.4 L446.8 83.0 L447.7 81.7 L448.6 80.4 L449.5 79.2 L450.4 78.0 L451.3 76.9 L452.2 75.8 L453.2 74.8 L454.1 73.8 L455.0 72.9 L455.9 72.0 L456.8 71.2 L457.8 70.3 L458.7 69.6 L459.6 68.8 L460.5 68.1 L461.4 67.4 L462.3 66.8 L463.2 66.2 L464.2 65.6 L465.1 65.0 L466.0 64.4 L466.9 63.9 L467.8 63.4 L468.8 62.9 L469.7 62.4 L470.6 62.0 L471.5 61.5 L472.4 61.1 L473.3 60.7 L474.2 60.3 L475.2 59.9 L476.1 59.5 L477.0 59.1 L477.9 58.8 L478.8 58.4 L479.8 58.1 L480.7 57.8 L481.6 57.5 L482.5 57.2 L483.4 56.9 L484.3 56.6 L485.2 56.3 L486.2 56.0 L487.1 55.7 L488.0 55.5 L488.9 55.2 L489.8 54.9 L490.8 54.7 L491.7 54.5 L492.6 54.2 L493.5 54.0 L494.4 53.8 L495.3 53.5 L496.2 53.3 L497.2 53.1 L498.1 52.9 L499.0 52.7 L499.9 52.5 L500.8 52.3 L501.8 52.1 L502.7 51.9 L503.6 51.7 L504.5 51.5 L505.4 51.3 L506.3 51.2 L507.2 51.0 L508.2 50.8 L509.1 50.6 L510.0 50.5 L510.9 50.3 L511.8 50.2 L512.8 50.0 L513.7 49.8 L514.6 49.7 L515.5 49.5 L516.4 49.4 L517.3 49.2 L518.2 49.1 L519.2 48.9 L520.1 48.8 L521.0 48.7 L521.9 48.5 L522.8 48.4 L523.8 48.3 L524.7 48.1 L525.6 48.0 L526.5 47.9 L527.4 47.7 L528.3 47.6 L529.2 47.5 L530.2 47.4 L531.1 47.3 L532.0 47.1 L532.9 47.0 L533.8 46.9 L534.8 46.8 L535.7 46.7 L536.6 46.6 L537.5 46.5 L538.4 46.4 L539.3 46.3 L540.2 46.1 L541.2 46.0 L542.1 45.9 L543.0 45.8 L543.9 45.7 L544.8 45.6 L545.8 45.5 L546.7 45.4 L547.6 45.3 L548.5 45.3 L549.4 45.2 L550.3 45.1 L551.2 45.0 L552.2 44.9 L553.1 44.8 L554.0 44.7 L554.9 44.6 L555.8 44.5 L556.8 44.4 L557.7 44.4 L558.6 44.3 L559.5 44.2 L560.4 44.1 L561.3 44.0 L562.2 43.9 L563.2 43.9 L564.1 43.8 L565.0 43.7 L565.9 43.6 L566.8 43.5 L567.8 43.5 L568.7 43.4 L569.6 43.3 L570.5 43.2 L571.4 43.2 L572.3 43.1 L573.2 43.0 L574.2 43.0 L575.1 42.9 L576.0 42.8 L576.9 42.7 L577.8 42.7 L578.8 42.6 L579.7 42.5 L580.6 42.5 L581.5 42.4 L582.4 42.3 L583.3 42.3 L584.2 42.2 L585.2 42.1 L586.1 42.1 L587.0 42.0 L587.9 41.9 L588.8 41.9 L589.8 41.8 L590.7 41.8 L591.6 41.7 L592.5 41.6 L593.4 41.6 L594.3 41.5 L595.2 41.5 L596.2 41.4 L597.1 41.3 L598.0 41.3 L598.9 41.2 L599.8 41.2 L600.8 41.1 L601.7 41.1 L602.6 41.0 L603.5 41.0 L604.4 40.9 L605.3 40.8 L606.2 40.8 L607.2 40.7 L608.1 40.7 L609.0 40.6 L609.9 40.6 L610.8 40.5 L611.8 40.5 L612.7 40.4 L613.6 40.4 L614.5 40.3 L615.4 40.3 L616.3 40.2 L617.2 40.2 L618.2 40.1 L619.1 40.1 L620.0 40.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M400.0 104.7 L434.8 104.7 L434.8 240.0" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="440.8" y="118.7" font-size="11" text-anchor="start" fill="var(--accent)" >정한 전류 I<tspan baseline-shift="sub" font-size="8">cc</tspan></text>
+<text x="440.8" y="232.0" font-size="11" text-anchor="start" fill="var(--accent)" >0.19 V</text>
+<text x="513.7" y="157.4" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">문턱 아래 기울기</text>
+<text x="513.7" y="172.4" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8">77 mV/dec</text>
+</svg>
+<figcaption>Vth를 0.24 V로 둔 모델 소자(이동도 저하 포함)의 I<sub>D</sub>-V<sub>G</sub>를 계산해 두 방법으로 뽑았다. 왼쪽은 g<sub>m</sub>이 가장 큰 점에서 접선을 그어 V<sub>G</sub> 축과 만나는 점, 오른쪽은 정해 둔 전류가 흐르는 게이트 전압이다. 같은 소자인데 0.23 V와 0.19 V가 나온다.</figcaption>
+</figure>
+<ul>
+  <li><b>선형 외삽</b>: 반전 이후 I<sub>D</sub>가 V<sub>G</sub>에 거의 비례한다는 데서 출발한다. 높은 V<sub>G</sub>에서는 수직 전계가 전자를 산화막 쪽으로 눌러 이동도가 떨어지므로, 기울기(g<sub>m</sub>)가 가장 큰 점에서 접선을 긋는다. 교재는 여기서 V<sub>D</sub>/2를 더 빼라고 한다.</li>
+  <li><b>정전류법</b>: I<sub>D</sub> = I<sub>cc</sub> × (W/L)가 되는 V<sub>G</sub>. 측정이 한 점이라 빠르고 반복성이 좋아서 양산 WAT에서 많이 쓴다. 대신 I<sub>cc</sub>를 어떻게 정하느냐에 따라 값이 바뀐다.</li>
+</ul>
+<p>그래서 Vth 데이터를 볼 때는 숫자보다 먼저 어느 방법, 어느 V<sub>D</sub>, 어느 I<sub>cc</sub>로 뽑았는지를 맞춰야 한다. 정의가 다른 두 값을 한 차트에 올리면 공정이 그대로인데도 수십 mV가 움직인 것처럼 보인다. 오른쪽 그래프에서 문턱 아래 구간의 기울기(이 모델에서 77 mV/dec)는 계면 상태가 많아지면 커지므로, Vth와 함께 보면 산화막 계면 품질까지 짐작할 수 있다.</p>
+
+<h2 id="s8">0.1 nm가 Cpk를 바꾼다</h2>
+<p>측정한 Vth는 SPC 차트에 올라가고, 규격 대비 여유는 공정능력지수로 본다.</p>
 <pre>Cpk = min(USL − μ, μ − LSL) / 3σ</pre>
-<p>규격이 0.24 ± 0.05 V이고 평균이 가운데에 있으며 σ = 12 mV라면 Cpk = 0.05 / 0.036 ≈ 1.39다. 여기에 산화막이 0.1 nm 두꺼워진 로트가 들어오면 평균이 16 mV 밀리고, Cpk는 (0.05 − 0.016) / 0.036 ≈ 0.94로 떨어진다. 보통 1.33을 기준선으로 많이 쓰니 이 로트는 경고 대상이다.</p>
-<p>거꾸로 Vth가 밀린 로트를 받았을 때는 위 표를 거꾸로 읽으면 된다. 같은 로트의 산화막 두께 계측값, 이온주입기 도즈 로그, 게이트 CD를 차례로 대조해 원인 공정을 좁힌다. 개론에서 들은 "데이터는 모으는 것보다 연결이 중요하다"는 말이 이 순서를 가리킨다고 이해했다.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 262" style="width:min(640px,100%)" role="img" aria-label="Vth 분포. 점선은 규격 가운데에 있는 기준 로트로 Cpk 1.39, 빨간 실선은 산화막이 0.1 nm 두꺼워져 평균이 16 mV 오른 로트로 Cpk 0.94.">
+<path d="M60.0 30.0 L60.0 220.0 L600.0 220.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M137.1 220.0 L137.1 224.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="137.1" y="238.0" font-size="11" text-anchor="middle" fill="currentColor" >0.19</text>
+<path d="M330.0 220.0 L330.0 224.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="330.0" y="238.0" font-size="11" text-anchor="middle" fill="currentColor" >0.24</text>
+<path d="M522.9 220.0 L522.9 224.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="522.9" y="238.0" font-size="11" text-anchor="middle" fill="currentColor" >0.29</text>
+<text x="600.0" y="256.0" font-size="11" text-anchor="end" fill="currentColor" opacity="0.8">V<tspan baseline-shift="sub" font-size="8">th</tspan> (V) →</text>
+<text x="64.0" y="22.0" font-size="11" text-anchor="start" fill="currentColor" opacity="0.8"></text>
+<path d="M60.0 220.0 L62.7 220.0 L65.4 220.0 L68.1 220.0 L70.8 220.0 L73.5 220.0 L76.2 220.0 L78.9 220.0 L81.6 220.0 L84.3 220.0 L87.0 220.0 L89.7 220.0 L92.4 220.0 L95.1 220.0 L97.8 220.0 L100.5 220.0 L103.2 220.0 L105.9 220.0 L108.6 220.0 L111.3 220.0 L114.0 220.0 L116.7 220.0 L119.4 220.0 L122.1 220.0 L124.8 220.0 L127.5 220.0 L130.2 220.0 L132.9 220.0 L135.6 220.0 L138.3 220.0 L141.0 220.0 L143.7 220.0 L146.4 219.9 L149.1 219.9 L151.8 219.9 L154.5 219.9 L157.2 219.9 L159.9 219.8 L162.6 219.8 L165.3 219.8 L168.0 219.7 L170.7 219.6 L173.4 219.6 L176.1 219.5 L178.8 219.3 L181.5 219.2 L184.2 219.0 L186.9 218.9 L189.6 218.6 L192.3 218.4 L195.0 218.1 L197.7 217.7 L200.4 217.3 L203.1 216.8 L205.8 216.3 L208.5 215.7 L211.2 215.0 L213.9 214.2 L216.6 213.3 L219.3 212.2 L222.0 211.1 L224.7 209.8 L227.4 208.4 L230.1 206.8 L232.8 205.0 L235.5 203.1 L238.2 201.0 L240.9 198.7 L243.6 196.2 L246.3 193.5 L249.0 190.6 L251.7 187.6 L254.4 184.2 L257.1 180.7 L259.8 177.0 L262.5 173.1 L265.2 169.1 L267.9 164.8 L270.6 160.4 L273.3 155.9 L276.0 151.3 L278.7 146.6 L281.4 141.8 L284.1 137.0 L286.8 132.2 L289.5 127.5 L292.2 122.8 L294.9 118.2 L297.6 113.8 L300.3 109.5 L303.0 105.5 L305.7 101.8 L308.4 98.3 L311.1 95.1 L313.8 92.3 L316.5 89.9 L319.2 87.9 L321.9 86.3 L324.6 85.2 L327.3 84.5 L330.0 84.3 L332.7 84.5 L335.4 85.2 L338.1 86.3 L340.8 87.9 L343.5 89.9 L346.2 92.3 L348.9 95.1 L351.6 98.3 L354.3 101.8 L357.0 105.5 L359.7 109.5 L362.4 113.8 L365.1 118.2 L367.8 122.8 L370.5 127.5 L373.2 132.2 L375.9 137.0 L378.6 141.8 L381.3 146.6 L384.0 151.3 L386.7 155.9 L389.4 160.4 L392.1 164.8 L394.8 169.1 L397.5 173.1 L400.2 177.0 L402.9 180.7 L405.6 184.2 L408.3 187.6 L411.0 190.6 L413.7 193.5 L416.4 196.2 L419.1 198.7 L421.8 201.0 L424.5 203.1 L427.2 205.0 L429.9 206.8 L432.6 208.4 L435.3 209.8 L438.0 211.1 L440.7 212.2 L443.4 213.3 L446.1 214.2 L448.8 215.0 L451.5 215.7 L454.2 216.3 L456.9 216.8 L459.6 217.3 L462.3 217.7 L465.0 218.1 L467.7 218.4 L470.4 218.6 L473.1 218.9 L475.8 219.0 L478.5 219.2 L481.2 219.3 L483.9 219.5 L486.6 219.6 L489.3 219.6 L492.0 219.7 L494.7 219.8 L497.4 219.8 L500.1 219.8 L502.8 219.9 L505.5 219.9 L508.2 219.9 L510.9 219.9 L513.6 219.9 L516.3 220.0 L519.0 220.0 L521.7 220.0 L524.4 220.0 L527.1 220.0 L529.8 220.0 L532.5 220.0 L535.2 220.0 L537.9 220.0 L540.6 220.0 L543.3 220.0 L546.0 220.0 L548.7 220.0 L551.4 220.0 L554.1 220.0 L556.8 220.0 L559.5 220.0 L562.2 220.0 L564.9 220.0 L567.6 220.0 L570.3 220.0 L573.0 220.0 L575.7 220.0 L578.4 220.0 L581.1 220.0 L583.8 220.0 L586.5 220.0 L589.2 220.0 L591.9 220.0 L594.6 220.0 L597.3 220.0 L600.0 220.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M60.0 220.0 L62.7 220.0 L65.4 220.0 L68.1 220.0 L70.8 220.0 L73.5 220.0 L76.2 220.0 L78.9 220.0 L81.6 220.0 L84.3 220.0 L87.0 220.0 L89.7 220.0 L92.4 220.0 L95.1 220.0 L97.8 220.0 L100.5 220.0 L103.2 220.0 L105.9 220.0 L108.6 220.0 L111.3 220.0 L114.0 220.0 L116.7 220.0 L119.4 220.0 L122.1 220.0 L124.8 220.0 L127.5 220.0 L130.2 220.0 L132.9 220.0 L135.6 220.0 L138.3 220.0 L141.0 220.0 L143.7 220.0 L146.4 220.0 L149.1 220.0 L151.8 220.0 L154.5 220.0 L157.2 220.0 L159.9 220.0 L162.6 220.0 L165.3 220.0 L168.0 220.0 L170.7 220.0 L173.4 220.0 L176.1 220.0 L178.8 220.0 L181.5 220.0 L184.2 220.0 L186.9 220.0 L189.6 220.0 L192.3 220.0 L195.0 220.0 L197.7 220.0 L200.4 220.0 L203.1 220.0 L205.8 220.0 L208.5 219.9 L211.2 219.9 L213.9 219.9 L216.6 219.9 L219.3 219.9 L222.0 219.8 L224.7 219.8 L227.4 219.8 L230.1 219.7 L232.8 219.6 L235.5 219.5 L238.2 219.4 L240.9 219.3 L243.6 219.2 L246.3 219.0 L249.0 218.8 L251.7 218.6 L254.4 218.3 L257.1 218.0 L259.8 217.7 L262.5 217.2 L265.2 216.8 L267.9 216.2 L270.6 215.6 L273.3 214.9 L276.0 214.0 L278.7 213.1 L281.4 212.1 L284.1 210.9 L286.8 209.6 L289.5 208.2 L292.2 206.5 L294.9 204.8 L297.6 202.8 L300.3 200.7 L303.0 198.4 L305.7 195.9 L308.4 193.1 L311.1 190.2 L313.8 187.1 L316.5 183.8 L319.2 180.2 L321.9 176.5 L324.6 172.6 L327.3 168.5 L330.0 164.2 L332.7 159.8 L335.4 155.3 L338.1 150.6 L340.8 145.9 L343.5 141.1 L346.2 136.3 L348.9 131.5 L351.6 126.8 L354.3 122.1 L357.0 117.6 L359.7 113.2 L362.4 108.9 L365.1 105.0 L367.8 101.2 L370.5 97.8 L373.2 94.7 L375.9 92.0 L378.6 89.6 L381.3 87.7 L384.0 86.2 L386.7 85.1 L389.4 84.5 L392.1 84.3 L394.8 84.6 L397.5 85.3 L400.2 86.5 L402.9 88.2 L405.6 90.3 L408.3 92.7 L411.0 95.6 L413.7 98.8 L416.4 102.3 L419.1 106.1 L421.8 110.1 L424.5 114.4 L427.2 118.8 L429.9 123.4 L432.6 128.1 L435.3 132.9 L438.0 137.7 L440.7 142.5 L443.4 147.2 L446.1 152.0 L448.8 156.6 L451.5 161.1 L454.2 165.4 L456.9 169.7 L459.6 173.7 L462.3 177.6 L465.0 181.3 L467.7 184.7 L470.4 188.0 L473.1 191.1 L475.8 193.9 L478.5 196.6 L481.2 199.1 L483.9 201.3 L486.6 203.4 L489.3 205.3 L492.0 207.0 L494.7 208.6 L497.4 210.0 L500.1 211.3 L502.8 212.4 L505.5 213.4 L508.2 214.3 L510.9 215.1 L513.6 215.8 L516.3 216.4 L519.0 216.9 L521.7 217.4 L524.4 217.8 L527.1 218.1 L529.8 218.4 L532.5 218.7 L535.2 218.9 L537.9 219.1 L540.6 219.2 L543.3 219.4 L546.0 219.5 L548.7 219.6 L551.4 219.6 L554.1 219.7 L556.8 219.8 L559.5 219.8 L562.2 219.8 L564.9 219.9 L567.6 219.9 L570.3 219.9 L573.0 219.9 L575.7 219.9 L578.4 220.0 L581.1 220.0 L583.8 220.0 L586.5 220.0 L589.2 220.0 L591.9 220.0 L594.6 220.0 L597.3 220.0 L600.0 220.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M137.1 30.0 L137.1 220.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="137.1" y="24.0" font-size="11" text-anchor="middle" fill="currentColor" >LSL</text>
+<path d="M522.9 30.0 L522.9 220.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="522.9" y="24.0" font-size="11" text-anchor="middle" fill="currentColor" >USL</text>
+<text x="322.3" y="68.0" font-size="11" text-anchor="end" fill="currentColor" >기준 로트: C<tspan baseline-shift="sub" font-size="8">pk</tspan> 1.39</text>
+<text x="399.4" y="68.0" font-size="11" text-anchor="start" fill="var(--accent)" >+0.1 nm: C<tspan baseline-shift="sub" font-size="8">pk</tspan> 0.94</text>
+<path d="M330.0 152.1 L391.7 152.1" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+<text x="360.9" y="146.1" font-size="10" text-anchor="middle" fill="var(--accent)" >+16 mV</text>
+</svg>
+<figcaption>규격 0.24 ± 0.05 V, 로트 안 산포 σ = 12 mV로 그렸다. 평균이 가운데면 Cpk 1.39이고, 산화막이 0.1 nm 두꺼워져 평균이 16 mV 밀리면 0.94가 된다. 흔히 쓰는 기준선 1.33 아래다.</figcaption>
+</figure>
+<p>분포 폭(σ)은 그대로인데 평균만 밀려도 Cpk가 1.39에서 0.94로 떨어진다. 위에서 구한 감도를 거꾸로 쓰면 원인을 좁힐 수 있다. Vth가 16 mV 올라간 로트가 나오면 같은 로트의 산화막 두께 계측값이 0.1 nm 늘었는지, 이온주입 도즈 로그가 10% 가까이 올랐는지, 게이트 CD가 바뀌었는지를 차례로 대조한다. 두께와 도즈는 늘면 Vth가 오르고 CD는 줄면 Vth가 내려가니, 움직인 방향만으로도 후보가 갈린다.</p>
+<p>개론에서 들은 "데이터는 모으는 것보다 연결이 중요하다"는 말이 이 순서를 가리킨다고 이해했다. 연결 고리는 소자 식이다.</p>
 
-<h2 id="s3">3. 회고</h2>
-<p><b>어려웠던 점.</b> 상태밀도와 페르미-디랙 분포를 구분하는 게 처음엔 헷갈렸다. 상태밀도는 전자가 들어갈 수 있는 자리의 수이고, 페르미-디랙 분포는 그 자리가 실제로 찰 확률이다. 캐리어 농도는 둘을 곱해서 적분한 값이다. 이렇게 정리하고 나니 도핑하면 페르미 준위가 왜 밴드 쪽으로 움직이는지, φ<sub>F</sub>가 왜 ln(N<sub>A</sub>/n<sub>i</sub>)로 나오는지가 이어졌다.</p>
-<p><b>다음 주 계획.</b> 2주차에 공정이 시작된다. 위 표의 공정 변수가 실제 CMOS 공정 흐름의 어느 단계에 나오는지 확인하며 듣겠다.</p>
+<h2 id="s9">회고</h2>
+<p><b>어려웠던 점.</b> 상태밀도와 페르미-디랙 분포를 구분하는 데 시간이 걸렸다. 상태밀도는 전자가 들어갈 수 있는 자리의 수, 페르미-디랙 분포는 그 자리가 찰 확률이다. 캐리어 농도는 둘을 곱해 적분한 값이고, 그 결과가 위의 p = n<sub>i</sub>exp(…) 꼴이다. 이걸 정리하고 나니 φ<sub>F</sub>가 왜 로그로 나오는지 이어졌다.</p>
+<p><b>다음 주 계획.</b> 2주차에 공정이 시작된다. 위 표의 Vt 주입, 게이트 산화, 할로 주입이 CMOS 공정 흐름에서 어느 순서로 나오는지 확인하며 듣겠다.</p>
 </div>
 <ul class="bl-tags" style="margin-top:48px"><li>#KDT</li><li>#렛유인</li><li>#렛유인KDT</li><li>#반도체취업</li><li>#이공계취업</li><li>#국비지원교육</li><li>#문턱전압</li><li>#MOSFET</li></ul>
 </div>
