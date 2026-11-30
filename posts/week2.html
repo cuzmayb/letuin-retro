@@ -1,22 +1,32 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2주차 회고</title>
+<title>진공을 숫자로 보기 | semi-hyo</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="die" style="--i:0" x="3" y="17" width="18" height="3.2" rx="0.8" fill="currentColor"/><rect class="die" style="--i:1" x="4" y="12.5" width="16" height="3.2" rx="0.8" fill="currentColor" opacity="0.82"/><rect class="die" style="--i:2" x="5" y="8" width="14" height="3.2" rx="0.8" fill="currentColor" opacity="0.64"/><rect class="die" style="--i:3" x="6" y="3.5" width="12" height="3.2" rx="0.8" fill="currentColor" opacity="0.46"/></svg> <span>semi-hyo</span></a>
+  <button type="button" class="theme" aria-label="야간 모드" onclick="var r=document.documentElement,d=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=d;try{localStorage.setItem('theme',d)}catch(e){}">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</div></header>
 <main>
-<header class="site"><a href="../">semi-hyo</a></header>
-
-<article>
-<h1>[반도체 취업준비] 공정설비 9기 2주차 회고: 진공을 숫자로 보기</h1>
-<p class="meta">2026.11.29 · 1단위기간 2주차 (11/23 ~ 11/29)</p>
-
-<p>2주차는 회로설계 기초와 소자물리를 마무리하고 공정과 설비로 넘어갔다. 이번 주에 깊게 판 건 진공이다. 식각, 증착, 노광 모두 진공 챔버 안에서 일어나고, 설비 엔지니어가 매일 보는 데이터 상당수가 압력이다.</p>
-
-<h2>1. 이번 주 진도</h2>
+<article class="post"><div class="post-wide">
+<header class="post-hero">
+  <div class="post-crumb"><a href="../">회고</a><span aria-hidden="true">/</span><span>1단위기간 2주차</span></div>
+  <h1 class="post-title">[반도체 취업준비] 공정설비 9기 2주차 회고: 진공을 숫자로 보기</h1>
+  <div class="post-author"><span class="post-avatar"><svg class="mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect class="die" style="--i:0" x="3" y="17" width="18" height="3.2" rx="0.8" fill="currentColor"/><rect class="die" style="--i:1" x="4" y="12.5" width="16" height="3.2" rx="0.8" fill="currentColor" opacity="0.82"/><rect class="die" style="--i:2" x="5" y="8" width="14" height="3.2" rx="0.8" fill="currentColor" opacity="0.64"/><rect class="die" style="--i:3" x="6" y="3.5" width="12" height="3.2" rx="0.8" fill="currentColor" opacity="0.46"/></svg></span><span class="post-author-text"><strong>semi-hyo</strong><span>렛유인 KDT 공정설비 9기 회고</span></span></div>
+</header>
+<div class="post-grid">
+<aside class="post-side"><time datetime="2026-11-29">2026년 11월 29일</time><span>5분 읽기</span><span>1단위기간 2주차 (11/23 ~ 11/29)</span><nav class="toc-side" aria-label="목차"><a href="#s1" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>1. 이번 주 진도</span></span></a><a href="#s2" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>2. 깊게 판 것: 진공</span></span></a><a href="#s3" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>3. 회고</span></span></a></nav></aside>
+<div class="post-body">
+<p class="post-lede">2주차는 회로설계 기초와 소자물리를 마무리하고 공정과 설비로 넘어갔다. 이번 주에 깊게 판 건 진공이다. 식각, 증착, 노광 모두 진공 챔버 안에서 일어나고, 설비 엔지니어가 매일 보는 데이터 상당수가 압력이다.</p>
+<div class="prose">
+<h2 id="s1">1. 이번 주 진도</h2>
 <table>
   <tr><th>파트</th><th>다룬 내용</th></tr>
   <tr><td>회로설계 기초</td><td>CMOS 인버터, 동적·단락·누설 전력, 지연, 표준 셀, EDA 흐름, SRAM 6T, 링 오실레이터 같은 공정 평가 구조</td></tr>
@@ -26,7 +36,7 @@
   <tr><td>공정</td><td>CMOS 공정 흐름(STI부터 패드까지), 포토와 EUV, 식각</td></tr>
 </table>
 
-<h2>2. 깊게 판 것: 진공</h2>
+<h2 id="s2">2. 깊게 판 것: 진공</h2>
 
 <h3>평균자유행로</h3>
 <p>진공에서 가장 먼저 잡아야 할 숫자는 평균자유행로(λ)다. 기체 분자가 다른 분자와 한 번 부딪힌 뒤 다음에 부딪히기까지 평균적으로 날아가는 거리다.</p>
@@ -52,7 +62,7 @@
 </table>
 <p>배관 지름 10 cm라면 Kn = 0.01이 λ = 1 mm, 약 50 mTorr이고, Kn = 0.5가 λ = 5 cm, 약 1 mTorr이다. 그 사이가 중간류다. 펌프를 한 대로 끝낼 수 없는 이유가 여기서 나온다.</p>
 
-<figure>
+<figure class="fig">
 <svg viewBox="0 0 640 260" role="img" aria-label="압력에 따른 평균자유행로와 펌프 작동 영역">
   <g stroke="currentColor" fill="none" stroke-width="1.2">
     <path d="M60 30 V200 H610"/>
@@ -101,12 +111,21 @@
 <p>압력 상승률은 리크량으로 바로 바꿀 수 있다. 50 L 챔버에서 밸브를 닫았더니 1분에 1 mTorr가 올랐다면 Q = V · dp/dt = 50 L × 10<sup>-3</sup> Torr / 60 s ≈ 8 × 10<sup>-4</sup> Torr·L/s다. 이 값을 PM 전후로 비교하면 정비가 제대로 됐는지 숫자로 확인할 수 있다.</p>
 <p>압력 자체는 제어기가 목표값에 붙잡아 두기 때문에 이상이 잘 안 보인다. 대신 그 압력을 맞추느라 밸브가 얼마나 애쓰는지가 먼저 변한다. 제어되는 값보다 제어하는 쪽 신호를 봐야 한다는 점이 이번 주에 가장 새로웠다.</p>
 
-<h2>3. 회고</h2>
+<h2 id="s3">3. 회고</h2>
 <p><b>어려웠던 점.</b> TMP를 왜 대기압에서 바로 못 돌리는지가 처음엔 잘 안 와닿았다. 평균자유행로 표를 직접 계산해 보고 나서야, 대기압에서는 분자가 날개에 닿기 전에 다른 분자와 수없이 부딪혀 날개가 할 일이 없다는 게 이해됐다.</p>
 <p><b>다음 주 계획.</b> 이번 주에 들은 CCP와 ICP를 같은 방식으로 정리할 생각이다. 두 방식에서 이온 밀도와 이온 에너지를 각각 무엇이 정하는지, 그게 식각 데이터의 어느 항목으로 나타나는지 보겠다.</p>
-
-<p class="tags">#KDT #렛유인 #렛유인KDT #반도체취업 #이공계취업 #국비지원교육 #진공 #반도체설비</p>
-</article>
+</div>
+<ul class="bl-tags" style="margin-top:48px"><li>#KDT</li><li>#렛유인</li><li>#렛유인KDT</li><li>#반도체취업</li><li>#이공계취업</li><li>#국비지원교육</li><li>#진공</li><li>#반도체설비</li></ul>
+</div>
+</div>
+<div class="post-foot"><a class="back" href="../">← 전체 글</a></div>
+</div></article>
 </main>
+<footer class="foot"><div class="foot-in"><span>렛유인 KDT 반도체 공정/설비 데이터 분석 9기 회고</span><span>© 2026 semi-hyo</span></div></footer>
+<script>
+var as=[...document.querySelectorAll('.toc-side a')],hs=as.map(a=>document.querySelector(a.getAttribute('href')));
+function on(){var i=0;hs.forEach((h,k)=>{if(h.getBoundingClientRect().top<120)i=k});as.forEach((a,k)=>a.dataset.active=k===i)}
+addEventListener('scroll',on,{passive:true});on();
+</script>
 </body>
 </html>

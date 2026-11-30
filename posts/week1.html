@@ -1,29 +1,39 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1주차 회고</title>
+<title>문턱전압은 어떤 공정이 정할까 | semi-hyo</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="die" style="--i:0" x="3" y="17" width="18" height="3.2" rx="0.8" fill="currentColor"/><rect class="die" style="--i:1" x="4" y="12.5" width="16" height="3.2" rx="0.8" fill="currentColor" opacity="0.82"/><rect class="die" style="--i:2" x="5" y="8" width="14" height="3.2" rx="0.8" fill="currentColor" opacity="0.64"/><rect class="die" style="--i:3" x="6" y="3.5" width="12" height="3.2" rx="0.8" fill="currentColor" opacity="0.46"/></svg> <span>semi-hyo</span></a>
+  <button type="button" class="theme" aria-label="야간 모드" onclick="var r=document.documentElement,d=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=d;try{localStorage.setItem('theme',d)}catch(e){}">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</div></header>
 <main>
-<header class="site"><a href="../">semi-hyo</a></header>
-
-<article>
-<h1>[반도체 취업준비] 공정설비 9기 1주차 회고: 문턱전압은 어떤 공정이 정할까</h1>
-<p class="meta">2026.11.22 · 1단위기간 1주차 (11/16 ~ 11/22)</p>
-
-<p>렛유인 KDT 반도체 공정/설비 데이터 분석 전문가 양성과정 첫 주였다. 배운 내용을 짧게 정리하고, 그중 문턱전압(Vth) 하나를 깊게 팠다. MOSFET에서 배운 식과 개론에서 배운 WAT, SPC가 Vth에서 만나기 때문이다.</p>
-
-<h2>1. 이번 주 진도</h2>
+<article class="post"><div class="post-wide">
+<header class="post-hero">
+  <div class="post-crumb"><a href="../">회고</a><span aria-hidden="true">/</span><span>1단위기간 1주차</span></div>
+  <h1 class="post-title">[반도체 취업준비] 공정설비 9기 1주차 회고: 문턱전압은 어떤 공정이 정할까</h1>
+  <div class="post-author"><span class="post-avatar"><svg class="mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect class="die" style="--i:0" x="3" y="17" width="18" height="3.2" rx="0.8" fill="currentColor"/><rect class="die" style="--i:1" x="4" y="12.5" width="16" height="3.2" rx="0.8" fill="currentColor" opacity="0.82"/><rect class="die" style="--i:2" x="5" y="8" width="14" height="3.2" rx="0.8" fill="currentColor" opacity="0.64"/><rect class="die" style="--i:3" x="6" y="3.5" width="12" height="3.2" rx="0.8" fill="currentColor" opacity="0.46"/></svg></span><span class="post-author-text"><strong>semi-hyo</strong><span>렛유인 KDT 공정설비 9기 회고</span></span></div>
+</header>
+<div class="post-grid">
+<aside class="post-side"><time datetime="2026-11-22">2026년 11월 22일</time><span>5분 읽기</span><span>1단위기간 1주차 (11/16 ~ 11/22)</span><nav class="toc-side" aria-label="목차"><a href="#s1" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>1. 이번 주 진도</span></span></a><a href="#s2" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>2. 깊게 판 것: 문턱전압</span></span></a><a href="#s3" data-active="false"><span class="dash" aria-hidden="true"></span><span class="toc-t"><span>3. 회고</span></span></a></nav></aside>
+<div class="post-body">
+<p class="post-lede">렛유인 KDT 반도체 공정/설비 데이터 분석 전문가 양성과정 첫 주였다. 배운 내용을 짧게 정리하고, 그중 문턱전압(Vth) 하나를 깊게 팠다. MOSFET에서 배운 식과 개론에서 배운 WAT, SPC가 Vth에서 만나기 때문이다.</p>
+<div class="prose">
+<h2 id="s1">1. 이번 주 진도</h2>
 <table>
   <tr><th>파트</th><th>다룬 내용</th></tr>
   <tr><td>반도체 개론·시장 트렌드</td><td>팹리스·파운드리·OSAT·IDM, 공정설계·공정기술·설비기술의 역할, R&amp;D에서 양산 이관까지, TEG·WAT·EDS, APC·SPC·FDC·MES, 공정능력지수, EUV, HBM과 TSV, SiC·GaN 전력반도체, 차세대 메모리</td></tr>
   <tr><td>반도체 소자 기초</td><td>실리콘 결정, 에너지 밴드, 상태밀도와 페르미-디랙 분포, 도핑과 페르미 준위, PN 다이오드, MOS 커패시터, MOSFET, 단채널 효과</td></tr>
 </table>
 
-<h2>2. 깊게 판 것: 문턱전압</h2>
+<h2 id="s2">2. 깊게 판 것: 문턱전압</h2>
 
 <h3>Vth는 무엇인가</h3>
 <p>NMOS 게이트에 전압을 올리면 p형 기판 표면의 정공이 밀려나 공핍층이 생기고, 더 올리면 표면에 전자가 모여 반전층이 생긴다. 표면의 전자 농도가 기판 속 정공 농도와 같아지는 지점을 강반전이라 하고, 이때의 게이트 전압이 문턱전압이다. 밴드로 보면 표면 전위가 2φ<sub>F</sub>만큼 휘었을 때다.</p>
@@ -52,7 +62,7 @@ C_ox = ε_ox / t_ox             (단위 면적당 산화막 정전용량)</pre>
 <p>도핑이 10<sup>17</sup>이면 Vth가 0 V 아래로 내려가서, 게이트에 아무 전압을 안 걸어도 켜져 있는 트랜지스터가 된다. n+ 폴리 게이트의 일함수가 Vth를 −1 V 가까이 끌어내리기 때문이다. 이걸 메우려고 채널 영역에 붕소를 더 넣어 도핑을 올린다. 2주차 CMOS 공정 흐름에 나오는 Vt 조절용 이온주입이 이 일을 한다.</p>
 
 <h3>각 항을 움직이는 공정</h3>
-<figure>
+<figure class="fig">
 <svg viewBox="0 0 800 310" role="img" aria-label="NMOS 단면과 Vth를 정하는 공정 변수">
   <g fill="none" stroke="currentColor" stroke-width="1.5">
     <rect x="40" y="150" width="560" height="120"/>
@@ -102,12 +112,21 @@ C_ox = ε_ox / t_ox             (단위 면적당 산화막 정전용량)</pre>
 <p>규격이 0.24 ± 0.05 V이고 평균이 가운데에 있으며 σ = 12 mV라면 Cpk = 0.05 / 0.036 ≈ 1.39다. 여기에 산화막이 0.1 nm 두꺼워진 로트가 들어오면 평균이 16 mV 밀리고, Cpk는 (0.05 − 0.016) / 0.036 ≈ 0.94로 떨어진다. 보통 1.33을 기준선으로 많이 쓰니 이 로트는 경고 대상이다.</p>
 <p>거꾸로 Vth가 밀린 로트를 받았을 때는 위 표를 거꾸로 읽으면 된다. 같은 로트의 산화막 두께 계측값, 이온주입기 도즈 로그, 게이트 CD를 차례로 대조해 원인 공정을 좁힌다. 개론에서 들은 "데이터는 모으는 것보다 연결이 중요하다"는 말이 이 순서를 가리킨다고 이해했다.</p>
 
-<h2>3. 회고</h2>
+<h2 id="s3">3. 회고</h2>
 <p><b>어려웠던 점.</b> 상태밀도와 페르미-디랙 분포를 구분하는 게 처음엔 헷갈렸다. 상태밀도는 전자가 들어갈 수 있는 자리의 수이고, 페르미-디랙 분포는 그 자리가 실제로 찰 확률이다. 캐리어 농도는 둘을 곱해서 적분한 값이다. 이렇게 정리하고 나니 도핑하면 페르미 준위가 왜 밴드 쪽으로 움직이는지, φ<sub>F</sub>가 왜 ln(N<sub>A</sub>/n<sub>i</sub>)로 나오는지가 이어졌다.</p>
 <p><b>다음 주 계획.</b> 2주차에 공정이 시작된다. 위 표의 공정 변수가 실제 CMOS 공정 흐름의 어느 단계에 나오는지 확인하며 듣겠다.</p>
-
-<p class="tags">#KDT #렛유인 #렛유인KDT #반도체취업 #이공계취업 #국비지원교육 #문턱전압 #MOSFET</p>
-</article>
+</div>
+<ul class="bl-tags" style="margin-top:48px"><li>#KDT</li><li>#렛유인</li><li>#렛유인KDT</li><li>#반도체취업</li><li>#이공계취업</li><li>#국비지원교육</li><li>#문턱전압</li><li>#MOSFET</li></ul>
+</div>
+</div>
+<div class="post-foot"><a class="back" href="../">← 전체 글</a></div>
+</div></article>
 </main>
+<footer class="foot"><div class="foot-in"><span>렛유인 KDT 반도체 공정/설비 데이터 분석 9기 회고</span><span>© 2026 semi-hyo</span></div></footer>
+<script>
+var as=[...document.querySelectorAll('.toc-side a')],hs=as.map(a=>document.querySelector(a.getAttribute('href')));
+function on(){var i=0;hs.forEach((h,k)=>{if(h.getBoundingClientRect().top<120)i=k});as.forEach((a,k)=>a.dataset.active=k===i)}
+addEventListener('scroll',on,{passive:true});on();
+</script>
 </body>
 </html>
