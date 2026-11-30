@@ -44,3 +44,6 @@ code, pre { background: var(--code); border-radius: 4px; font-size: 15px; }
 code { padding: 1px 5px; }
 pre { padding: 12px 14px; overflow-x: auto; }
 .tags { margin-top: 48px; color: var(--muted); font-size: 15px; }
+figure { margin: 24px 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--fg); }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
